@@ -1,0 +1,98 @@
+# muc: cot-loi (phải gắn với ít nhất một cơ chế) | tra-cuu (chỉ cần biết công dụng)
+# ten_aws: đúng như trong de-thi.yaml, dùng để đo độ phủ
+# can_nho: nguon là file kiến thức; thêm kiem_tra: YYYY-MM-DD khi đã đối chiếu tài liệu AWS
+dich_vu:
+  ec2:
+    ten: EC2
+    ten_aws: Amazon EC2
+    muc: cot-loi
+    cong_dung: Máy ảo
+    can_nho:
+      - {y: "Spread placement group: tối đa 7 máy mỗi AZ", nguon: 01-compute-services.md > Spread Placement Group}
+  asg:
+    ten: Auto Scaling Group
+    ten_aws: Amazon EC2 Auto Scaling
+    muc: cot-loi
+    cong_dung: Giữ đủ số máy khỏe và co giãn theo tải
+  elb:
+    ten: Elastic Load Balancing
+    ten_aws: Elastic Load Balancing (ELB)
+    muc: cot-loi
+    cong_dung: Một cửa vào, chia tải cho nhiều máy
+  vpc:
+    ten: VPC
+    ten_aws: Amazon VPC
+    muc: cot-loi
+    cong_dung: Mạng riêng trong AWS
+  rds:
+    ten: RDS
+    ten_aws: Amazon RDS
+    muc: cot-loi
+    cong_dung: Database quan hệ được AWS vận hành
+    can_nho:
+      - {y: "Multi-AZ chuyển máy trong 60-120 giây", nguon: 03-database-services.md > Multi-AZ Deployment}
+      - {y: "Backup tự động giữ 0-35 ngày", nguon: 03-database-services.md > Automated Backups}
+      - {y: "Tối đa 15 Read Replica (MySQL, MariaDB, PostgreSQL)", nguon: 03-database-services.md > Read Replicas}
+  aurora:
+    ten: Aurora
+    ten_aws: Amazon Aurora
+    muc: cot-loi
+    cong_dung: Database quan hệ có kho dữ liệu phân tán
+    can_nho:
+      - {y: "Chuyển máy dưới 30 giây", nguon: 03-database-services.md > Aurora Replicas}
+      - {y: "Global Database: trễ dưới 1 giây, RTO dưới 1 phút", nguon: 03-database-services.md > Aurora Global Database}
+  dynamodb:
+    ten: DynamoDB
+    ten_aws: Amazon DynamoDB
+    muc: cot-loi
+    cong_dung: Database NoSQL dạng key-value
+    can_nho:
+      - {y: "PITR giữ 35 ngày gần nhất", nguon: 03-database-services.md > Point-in-Time Recovery}
+  elasticache:
+    ten: ElastiCache
+    ten_aws: Amazon ElastiCache
+    muc: cot-loi
+    cong_dung: Kho dữ liệu trong bộ nhớ
+  s3:
+    ten: S3
+    ten_aws: Amazon S3
+    muc: cot-loi
+    cong_dung: Kho object gọi qua HTTP
+    can_nho:
+      - {y: "Độ bền 11 số 9", nguon: 02-storage-services.md > Storage Classes Comparison}
+      - {y: "Replication cần bật versioning ở cả hai bucket", nguon: 02-storage-services.md > Replication Requirements}
+      - {y: "Replication Time Control cam kết 15 phút", nguon: 02-storage-services.md > Replication Features}
+  ebs:
+    ten: EBS
+    ten_aws: Amazon EBS
+    muc: cot-loi
+    cong_dung: Ổ đĩa cho EC2
+  efs:
+    ten: EFS
+    ten_aws: Amazon EFS
+    muc: cot-loi
+    cong_dung: Hệ thống file dùng chung cho Linux
+  backup:
+    ten: AWS Backup
+    ten_aws: AWS Backup
+    muc: cot-loi
+    cong_dung: Đặt lịch và quản lý sao lưu tập trung
+  route53:
+    ten: Route 53
+    ten_aws: Amazon Route 53
+    muc: cot-loi
+    cong_dung: DNS có kiểm tra sức khỏe
+    can_nho:
+      - {y: "Health check mỗi 30 giây, bản nhanh 10 giây", nguon: 04-networking-services.md > Route 53 Health Checks}
+  dx:
+    ten: Direct Connect
+    ten_aws: AWS Direct Connect
+    muc: cot-loi
+    cong_dung: Đường truyền riêng tới AWS
+  vpn:
+    ten: Site-to-Site VPN
+    ten_aws: AWS Site-to-Site VPN
+    muc: cot-loi
+    cong_dung: Đường hầm mã hóa qua Internet
+    can_nho:
+      - {y: "Tối đa 1,25 Gbps mỗi tunnel (loại thường)", nguon: 04-networking-services.md > Site-to-Site VPN}

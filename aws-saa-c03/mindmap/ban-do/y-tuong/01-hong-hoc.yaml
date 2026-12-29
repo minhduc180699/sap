@@ -1,0 +1,255 @@
+# Ý tưởng gốc 1. Nguồn: các file kiến thức (không dùng tiểu luận).
+y_tuong:
+  id: hong-hoc
+  ten: Phần cứng nào rồi cũng hỏng
+  giai_thich: Không ngăn được hỏng hóc, nên phải có bản thay thế ở nơi không hỏng cùng lúc.
+  sinh_ra: [may-chet, chung-phan-cung, az-sap, dia-hong, region-sap, duong-noi-dut]
+
+van_de:
+  - id: may-chet
+    hoi: Máy chạy web hỏng thì sao?
+    muc_de_thi: [2.2-S4, 2.2-K8, 2.1-K9]
+    giai_bang: [nhieu-may-sau-lb]
+
+  - id: mat-phien
+    hoi: Máy bị thay thì phiên đăng nhập lưu trong máy đi đâu?
+    muc_de_thi: [2.1-K4]
+    giai_bang: [phien-ra-ngoai, giu-nguoi-dung-mot-may]
+
+  - id: chung-phan-cung
+    hoi: Nhiều máy ảo nằm chung một phần cứng, nó hỏng thì sao?
+    muc_de_thi: [2.2-S4]
+    giai_bang: [tach-phan-cung]
+
+  - id: az-sap
+    hoi: Cả một AZ ngừng hoạt động thì sao?
+    muc_de_thi: [2.2-K1, 2.2-S2, 1.1-K3, 4.4-S1]
+    giai_bang: [trai-nhieu-az]
+
+  - id: db-mot-may
+    hoi: Web có máy thay, còn database chạy một máy thì sao?
+    muc_de_thi: [2.2-K6, 2.2-S4]
+    giai_bang: [ban-sao-dong-bo, kho-chung-nhieu-ban]
+
+  - id: db-qua-tai-doc
+    hoi: Bản dự phòng không đọc được, vậy tải đọc tăng thì làm sao?
+    muc_de_thi: [2.1-K15, 3.3-K7, 3.3-S1, 4.3-K8]
+    giai_bang: [ban-sao-bat-dong-bo]
+
+  - id: doc-du-lieu-cu
+    hoi: Bản sao đến trễ, người dùng đọc phải dữ liệu cũ thì sao?
+    cho_y_tuong: trang-thai
+
+  - id: dia-hong
+    hoi: Dữ liệu đặt ở đâu thì sống sót khi phần cứng hỏng?
+    muc_de_thi: [2.2-K11, 2.2-S5]
+    giai_bang: [o-trong-may, o-trong-mot-az, chep-nhieu-az]
+
+  - id: ket-trong-az
+    hoi: Ổ đĩa bị khóa trong một AZ, làm sao đưa dữ liệu ra ngoài?
+    muc_de_thi: [2.2-S5, 1.3-S5]
+    giai_bang: [chup-o-dia]
+
+  - id: xoa-nham
+    hoi: Bản sao chép luôn cả thao tác sai, vậy xóa nhầm thì cứu thế nào?
+    muc_de_thi: [1.3-K2, 1.3-S5, 4.1-K5, 4.3-S1]
+    giai_bang: [quay-ve-qua-khu]
+
+  - id: region-sap
+    hoi: Cả Region gặp nạn, chấp nhận mất bao nhiêu dữ liệu và ngừng bao lâu?
+    giai_thich: RPO là lượng dữ liệu chấp nhận mất, RTO là thời gian chấp nhận ngừng. Càng gần 0 càng đắt.
+    muc_de_thi: [2.2-K4, 2.2-S6, 2.2-S3]
+    giai_bang: [dr-sao-luu, dr-moi-lua, dr-ban-thu-nho, dr-cung-chay]
+
+  - id: du-lieu-sang-region
+    hoi: Làm sao dữ liệu có sẵn ở Region kia trước khi sự cố xảy ra?
+    muc_de_thi: [2.2-S5, 1.3-S5]
+    giai_bang: [chep-lien-region]
+
+  - id: dan-nguoi-dung
+    hoi: Hệ thống dự phòng đã chạy, ai dẫn người dùng sang đó?
+    muc_de_thi: [2.2-K6, 2.2-K1]
+    giai_bang: [doi-huong-dns]
+
+  - id: duong-noi-dut
+    hoi: Đường riêng nối công ty với AWS bị đứt thì sao?
+    muc_de_thi: [3.4-K4, 4.4-S2]
+    giai_bang: [duong-du-phong]
+
+co_che:
+  - id: nhieu-may-sau-lb
+    ten: Nhiều máy sau một cửa vào
+    cach_chay: Load balancer chỉ gửi request tới máy còn khỏe; Auto Scaling thay máy hỏng.
+    duoc: Một máy chết, người dùng không bị gián đoạn lâu
+    mat: Trả tiền nhiều máy, và máy nào cũng có thể bị thay bất cứ lúc nào
+    gay_ra: [mat-phien, db-mot-may]
+    dich_vu: {elb: Cửa vào và kiểm tra sức khỏe, asg: Thay máy hỏng, ec2: Máy chạy web}
+    doc_them: 01-compute-services.md > Health Checks
+
+  - id: phien-ra-ngoai
+    ten: Đưa phiên ra ngoài máy
+    cach_chay: Phiên nằm ở kho dùng chung, máy nào cũng đọc được.
+    duoc: Máy nào cũng thay thế được cho nhau
+    mat: Thêm một kho phải vận hành và phải giữ cho sẵn sàng
+    khac_voi: {giu-nguoi-dung-mot-may: Bên kia vẫn mất phiên khi máy chết}
+    dich_vu: {elasticache: Kho phiên trong bộ nhớ, dynamodb: Kho phiên dạng key-value}
+    doc_them: C-kien-truc-web-app.md > Sticky Sessions
+
+  - id: giu-nguoi-dung-mot-may
+    ten: Giữ mỗi người dùng ở một máy
+    cach_chay: Load balancer dùng cookie để luôn gửi một người về cùng một máy.
+    duoc: Không phải sửa ứng dụng
+    mat: Máy đó chết thì phiên vẫn mất, tải chia không đều
+    dich_vu: {elb: Sticky session}
+    doc_them: C-kien-truc-web-app.md > Sticky Sessions
+
+  - id: tach-phan-cung
+    ten: Đặt máy trên phần cứng riêng biệt
+    cach_chay: Placement group kiểu spread xếp mỗi máy lên một phần cứng khác nhau.
+    duoc: Một phần cứng hỏng chỉ mất một máy
+    mat: Số máy mỗi AZ bị giới hạn
+    dich_vu: {ec2: Spread placement group}
+    doc_them: 01-compute-services.md > Spread Placement Group
+
+  - id: trai-nhieu-az
+    ten: Trải hệ thống ra ít nhất hai AZ
+    cach_chay: Các AZ đủ xa để không cùng gặp nạn, đủ gần để nối nhau với độ trễ thấp.
+    duoc: Mất một AZ, phần còn lại vẫn phục vụ
+    mat: Phải nhân đôi cả những thứ nằm trong từng AZ, như NAT Gateway
+    gay_ra: [db-mot-may]
+    dich_vu: {asg: Trải máy ra nhiều AZ, elb: Chia tải giữa các AZ, vpc: Mỗi AZ một subnet và một NAT Gateway}
+    doc_them: A-nen-tang-kien-truc.md > Availability Zones
+
+  - id: ban-sao-dong-bo
+    ten: Bản sao đồng bộ ở AZ khác
+    cach_chay: Ghi xong ở cả hai nơi mới báo thành công; primary hỏng thì tự chuyển sang standby.
+    duoc: Không mất dữ liệu đã ghi, ứng dụng giữ nguyên tên DNS
+    mat: Ghi phải chờ thêm; trả tiền cho standby mà không đọc được
+    gay_ra: [db-qua-tai-doc, xoa-nham]
+    khac_voi: {ban-sao-bat-dong-bo: Bên kia đọc được nhưng đến trễ và phải tự promote}
+    dich_vu: {rds: Multi-AZ}
+    doc_them: 03-database-services.md > Read Replicas vs Multi-AZ
+
+  - id: kho-chung-nhieu-ban
+    ten: Tách máy xử lý khỏi kho dữ liệu nhiều bản
+    cach_chay: Sáu bản dữ liệu trên ba AZ; các máy replica dùng chung kho đó.
+    duoc: Chuyển máy nhanh hơn, và replica dự phòng đọc được luôn
+    mat: Chỉ dùng được với engine tương thích MySQL và PostgreSQL
+    khac_voi: {ban-sao-dong-bo: Bên kia mỗi máy giữ một kho riêng}
+    dich_vu: {aurora: Kho chung và Aurora Replica}
+    doc_them: 03-database-services.md > Aurora High Availability
+
+  - id: ban-sao-bat-dong-bo
+    ten: Bản sao bất đồng bộ để đọc
+    cach_chay: Báo thành công ngay ở primary, chép sang bản sao sau.
+    duoc: Ghi không phải chờ, chia được tải đọc, đặt được ở Region khác
+    mat: Bản sao có thể trễ; muốn dùng thay primary phải promote thủ công
+    gay_ra: [doc-du-lieu-cu]
+    dich_vu: {rds: Read Replica}
+    doc_them: 03-database-services.md > Read Replicas vs Multi-AZ
+
+  - id: o-trong-may
+    ten: Ổ nằm ngay trong máy vật lý
+    cach_chay: Đọc ghi thẳng vào đĩa gắn trên máy chủ, không qua mạng.
+    duoc: IOPS rất cao
+    mat: Stop hoặc terminate là mất dữ liệu
+    khac_voi: {o-trong-mot-az: Bên kia máy hỏng thì ổ vẫn còn}
+    dich_vu: {ec2: Instance Store}
+    doc_them: 01-compute-services.md > Instance Store
+
+  - id: o-trong-mot-az
+    ten: Ổ nối qua mạng trong một AZ
+    cach_chay: Ổ tách khỏi máy, tháo ra gắn sang máy khác cùng AZ được.
+    duoc: Máy hỏng, dữ liệu vẫn còn
+    mat: Không gắn được cho máy ở AZ khác
+    gay_ra: [ket-trong-az]
+    khac_voi: {chep-nhieu-az: Bên kia mất cả AZ vẫn đọc được}
+    dich_vu: {ebs: Ổ đĩa của máy}
+    doc_them: 02-storage-services.md > EBS Characteristics
+
+  - id: chep-nhieu-az
+    ten: Tự chép dữ liệu ra nhiều AZ
+    cach_chay: Dịch vụ giữ dữ liệu ở nhiều AZ, bạn không phải tự nhân bản.
+    duoc: Mất một AZ vẫn đọc được
+    mat: Không dùng làm ổ khởi động như EBS; vẫn nằm trong một Region
+    gay_ra: [xoa-nham]
+    dich_vu: {s3: Object, efs: File dùng chung}
+    doc_them: 14-so-sanh-services.md > S3 vs EBS vs EFS
+
+  - id: chup-o-dia
+    ten: Chụp ổ đĩa thành snapshot
+    cach_chay: Bản chụp được cất ngoài AZ, mỗi lần chỉ lưu khối đã đổi, rồi tạo ổ mới ở nơi khác.
+    duoc: Chuyển được sang AZ khác, copy được sang Region khác
+    mat: Chỉ quay về được lúc chụp, thay đổi sau đó bị mất
+    dich_vu: {ebs: Snapshot}
+    doc_them: 02-storage-services.md > EBS Snapshots
+
+  - id: quay-ve-qua-khu
+    ten: Giữ lại các trạng thái cũ
+    cach_chay: Lưu phiên bản hoặc bản sao lưu theo thời gian để khôi phục về trước lúc sai.
+    duoc: Cứu được cả lỗi do con người và ứng dụng
+    mat: Tốn chỗ chứa bản cũ, khôi phục mất thời gian
+    khac_voi: {ban-sao-dong-bo: Bên kia chống máy hỏng nhưng không chống thao tác sai}
+    dich_vu: {s3: Versioning, rds: Backup tự động và PITR, dynamodb: PITR, ebs: Snapshot, backup: Quản lý sao lưu tập trung}
+    doc_them: 03-database-services.md > Backup Strategy
+
+  - id: dr-sao-luu
+    ten: Backup & Restore
+    cach_chay: Chỉ giữ bản sao lưu ở Region khác, gặp nạn mới dựng lại hệ thống.
+    duoc: Rẻ nhất
+    mat: Ngừng hàng giờ đến hàng ngày, mất dữ liệu cỡ giờ
+    dich_vu: {s3: Nơi chứa bản sao lưu, backup: Đặt lịch sao lưu}
+    doc_them: P-architecture-diagrams.md > DR Strategy Comparison Table
+
+  - id: dr-moi-lua
+    ten: Pilot Light
+    cach_chay: Dữ liệu luôn được chép sang, còn tầng ứng dụng tắt, khi cần mới bật.
+    duoc: Chạy lại trong hàng chục phút
+    mat: Phải trả tiền giữ phần dữ liệu luôn chạy
+    gay_ra: [du-lieu-sang-region, dan-nguoi-dung]
+    khac_voi: {dr-ban-thu-nho: Bên kia tầng ứng dụng đang chạy sẵn}
+    dich_vu: {rds: Read Replica ở Region khác, asg: Bật máy khi cần}
+    doc_them: P-architecture-diagrams.md > DR Strategy Comparison Table
+
+  - id: dr-ban-thu-nho
+    ten: Warm Standby
+    cach_chay: Một bản thu nhỏ của cả hệ thống luôn chạy, khi cần thì phóng to.
+    duoc: Chạy lại trong vài phút, mất dữ liệu cỡ giây
+    mat: Trả tiền thường xuyên cho hệ thống thứ hai
+    gay_ra: [du-lieu-sang-region, dan-nguoi-dung]
+    dich_vu: {asg: Phóng to khi cần, aurora: Global Database}
+    doc_them: P-architecture-diagrams.md > DR Strategy Comparison Table
+
+  - id: dr-cung-chay
+    ten: Multi-Site Active-Active
+    cach_chay: Hai Region cùng phục vụ người dùng, một bên mất thì bên kia gánh.
+    duoc: Gần như không ngừng, gần như không mất dữ liệu
+    mat: Đắt nhất, phải xử lý việc ghi ở nhiều nơi
+    gay_ra: [du-lieu-sang-region, dan-nguoi-dung]
+    dich_vu: {dynamodb: Global Tables, route53: Chia người dùng giữa các Region}
+    doc_them: P-architecture-diagrams.md > DR Strategy Comparison Table
+
+  - id: chep-lien-region
+    ten: Chép dữ liệu liên tục sang Region khác
+    cach_chay: Sao chép bất đồng bộ, vì chờ Region ở xa xác nhận sẽ quá chậm.
+    duoc: Region kia có dữ liệu gần như mới nhất
+    mat: Vài thay đổi cuối có thể chưa kịp sang; tốn thêm chỗ chứa và truyền dữ liệu
+    gay_ra: [doc-du-lieu-cu, xoa-nham]
+    dich_vu: {s3: Cross-Region Replication, aurora: Global Database, dynamodb: Global Tables, rds: Read Replica khác Region}
+    doc_them: 02-storage-services.md > S3 REPLICATION
+
+  - id: doi-huong-dns
+    ten: Đổi hướng bằng DNS
+    cach_chay: Health check thấy bên chính hỏng thì DNS trả về địa chỉ bên dự phòng.
+    duoc: Người dùng vẫn vào bằng tên miền cũ
+    mat: Phải chờ phát hiện lỗi và chờ bản ghi DNS cũ hết hạn
+    dich_vu: {route53: Failover routing và health check}
+    doc_them: 04-networking-services.md > Failover Routing
+
+  - id: duong-du-phong
+    ten: Thêm một đường đi khác loại
+    cach_chay: Direct Connect là đường chính, VPN qua Internet chờ sẵn.
+    duoc: Đứt cáp vẫn còn kết nối, rẻ hơn thuê thêm một đường riêng
+    mat: Khi chạy dự phòng thì băng thông thấp hơn, độ trễ kém ổn định
+    dich_vu: {dx: Đường chính, vpn: Đường dự phòng}
+    doc_them: 04-networking-services.md > VPN vs Direct Connect

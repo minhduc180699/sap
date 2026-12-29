@@ -1,0 +1,13 @@
+# Mỗi bước trỏ tới một vấn đề và cơ chế đã có; không thêm kiến thức mới ở đây.
+cau_chuyen:
+  - id: website-lon-dan
+    ten: Một website lớn dần
+    buoc:
+      - {van_de: may-chet, co_che: nhieu-may-sau-lb, sau_do: Hai máy EC2 sau load balancer}
+      - {van_de: mat-phien, co_che: phien-ra-ngoai, sau_do: Phiên đăng nhập nằm ở ElastiCache}
+      - {van_de: az-sap, co_che: trai-nhieu-az, sau_do: Máy nằm ở hai AZ}
+      - {van_de: db-mot-may, co_che: ban-sao-dong-bo, sau_do: Database có standby ở AZ thứ hai}
+      - {van_de: db-qua-tai-doc, co_che: ban-sao-bat-dong-bo, sau_do: Trang báo cáo đọc từ Read Replica}
+      - {van_de: xoa-nham, co_che: quay-ve-qua-khu, sau_do: Có PITR và versioning}
+      - {van_de: region-sap, co_che: dr-moi-lua, sau_do: Region thứ hai giữ sẵn dữ liệu}
+      - {van_de: dan-nguoi-dung, co_che: doi-huong-dns, sau_do: Route 53 tự đổi hướng khi có sự cố}

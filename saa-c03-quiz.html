@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đề luyện SAA-C03</title>
+<meta name="claude:search" content="Bộ đề trắc nghiệm tiếng Việt luyện thi chứng chỉ AWS Solutions Architect Associate SAA-C03, 30 câu tình huống chia theo bốn domain. Người dùng chọn đáp án, xem giải thích, hoặc thi thử có bấm giờ rồi xem điểm theo từng domain. Giao diện kiểu bảng giờ tàu Thụy Sĩ: nền trắng, chữ đen, điểm nhấn đỏ, số câu lớn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, calm and exact
+   IDEA a Swiss station departure board: one question per "platform", numbers hanging large
+   PICTURE the question card itself, with the huge question number and a strip of 30 stops
+   COLOUR white, black, signal red; green only for a correct answer
+   TYPE Archivo wide 800 display + Archivo text
+   LAYOUT title row over a thick rule; stop strip on top, card below; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0e0e);--ink:light-dark(#111,#f2f2f2);--mute:light-dark(#6b6b6b,#a3a3a3);--line:light-dark(#d9d9d9,#333);--soft:light-dark(#f3f3f3,#1a1a1a);--red:light-dark(#e4002b,#ff4d6a);--ok:light-dark(#0a7d3b,#3fcf7c);--okbg:light-dark(#e8f5ed,#0f2a1b);--badbg:light-dark(#fde8ec,#33121a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,3vw,40px) max(5vw,16px)}
+.wrap{max-width:1040px;margin:0 auto}
+header.band{padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;border-bottom:6px solid var(--ink);padding-bottom:14px}
+h1{font-stretch:112%;font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.sub{color:var(--mute);margin:6px 0 0}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:2px solid var(--ink)}
+.seg button{border:0;border-radius:0}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 16px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;border-radius:0}
+button:hover{background:var(--soft)}
+button:focus-visible,.opt:focus-within{outline:3px solid var(--red);outline-offset:2px}
+button.on,button.pri{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.35;cursor:default;background:var(--bg);color:var(--ink)}
+.timer{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:20px;color:var(--red)}
+.strip{display:flex;gap:4px;overflow-x:auto;padding:14px 0 10px;scrollbar-width:thin}
+.strip button{flex:none;min-width:38px;min-height:38px;padding:0;font-size:14px;border-width:1px;border-color:var(--line);font-variant-numeric:tabular-nums}
+.strip button.ans{border-color:var(--ink);border-width:2px}
+.strip button.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.strip button.r{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.strip button.w{background:var(--badbg);border-color:var(--red);color:var(--red)}
+.strip button.cur.r,.strip button.cur.w{outline:3px solid var(--ink);outline-offset:1px}
+.card{display:grid;grid-template-columns:9rem minmax(0,1fr);gap:0 28px;padding-top:8px}
+.num{font-stretch:125%;font-weight:800;font-size:clamp(64px,10vw,120px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.num small{display:block;font-size:15px;letter-spacing:0;font-stretch:100%;font-weight:600;color:var(--mute);margin-top:10px;line-height:1.3}
+.dom{display:inline-block;font-weight:700;font-size:14px;border-left:6px solid var(--red);padding:2px 10px;margin-bottom:10px}
+.tag{display:inline-block;font-size:14px;font-weight:700;background:var(--red);color:#fff;padding:2px 8px;margin-left:8px}
+.q{font-size:clamp(17px,1.8vw,20px);font-weight:500;margin:0 0 18px;max-width:68ch}
+.opts{display:grid;gap:8px;max-width:760px}
+.opt{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;border:2px solid var(--line);padding:12px 14px;cursor:pointer;background:var(--bg)}
+.opt:hover{border-color:var(--ink)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .k{display:grid;place-items:center;width:32px;height:32px;border:2px solid var(--ink);font-weight:800}
+.opt.sel{border-color:var(--ink);background:var(--soft)}
+.opt.sel .k{background:var(--ink);color:var(--bg)}
+.opt.good{border-color:var(--ok);background:var(--okbg)}
+.opt.good .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.bad{border-color:var(--red);background:var(--badbg)}
+.opt.bad .k{background:var(--red);border-color:var(--red);color:#fff}
+.lock .opt{cursor:default}
+.exp{margin-top:16px;max-width:760px;border-top:3px solid var(--ink);padding-top:12px}
+.exp b.v{font-size:18px}
+.exp .r{color:var(--ok)}.exp .w{color:var(--red)}
+.exp p{margin:6px 0}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;max-width:760px}
+.nav .sp{flex:1}
+.res{border-top:6px solid var(--ink);margin-top:28px;padding-top:16px}
+.res h2{font-stretch:112%;font-weight:800;font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 6px;letter-spacing:-.02em}
+.big{display:flex;flex-wrap:wrap;gap:12px 40px;margin:14px 0 20px}
+.big div{font-size:15px;color:var(--mute)}
+.big b{display:block;font-stretch:125%;font-size:clamp(40px,6vw,64px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.big b.pass{color:var(--ok)}.big b.fail{color:var(--red)}
+.row{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) 5.5rem;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.bar{height:14px;background:var(--soft);position:relative}
+.bar i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
+.bar i.lo{background:var(--red)}
+.row span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+.wrong{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.note{color:var(--mute);font-size:14px;margin-top:24px}
+@media(max-width:600px){.card{grid-template-columns:1fr}.num{font-size:56px;display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.num small{margin:0}.row{grid-template-columns:minmax(0,1fr) 4.5rem}.row .bar{grid-column:1/-1;grid-row:2}}
+@media(prefers-reduced-motion:no-preference){.exp{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <div class="top">
+    <div><h1>Đề luyện SAA-C03</h1><p class="sub">30 câu tình huống, chia theo tỉ trọng 4 domain của đề thật</p></div>
+    <div class="ctrl">
+      <div class="seg" role="group" aria-label="Chế độ"><button id="m-practice">Luyện tập</button><button id="m-exam">Thi thử 60 phút</button></div>
+      <span class="timer" id="timer"></span>
+      <button id="shuffle">Trộn và làm lại</button>
+    </div>
+  </div>
+  <nav class="strip" id="strip" aria-label="Danh sách câu hỏi"></nav>
+</div></header>
+<main class="band" style="padding-top:12px"><div class="wrap">
+  <section id="card"></section>
+  <section id="result"></section>
+  <p class="note">Câu hỏi do Claude soạn theo exam guide SAA-C03, không phải câu hỏi thi thật. Điểm quy đổi chỉ là ước tính: AWS chấm theo thang 100–1000, đạt từ 720.</p>
+</div></main>
+<script>
+{
+const D=['Kiến trúc bảo mật','Kiến trúc có khả năng phục hồi','Kiến trúc hiệu năng cao','Kiến trúc tối ưu chi phí'];
+const W=[30,26,24,20];
+const Q=[
+{d:0,q:'Công ty host website tĩnh trên S3 và phân phối qua CloudFront. Yêu cầu: người dùng chỉ truy cập được qua CloudFront, không được gọi thẳng vào S3. Giải pháp nào phù hợp nhất?',o:['Bật public access cho bucket và kiểm tra header Referer trong bucket policy','Dùng Origin Access Control (OAC) và bucket policy chỉ cho phép CloudFront distribution đó đọc object','Sinh presigned URL cho từng object và nhúng vào trang','Bật S3 static website hosting và gắn AWS WAF vào website endpoint'],a:[1],e:'OAC (thay cho OAI cũ) cho CloudFront ký request tới S3. Bucket policy chỉ cho phép service principal cloudfront.amazonaws.com với điều kiện đúng ARN distribution, nên bucket vẫn private. Header Referer giả mạo được. WAF không gắn được vào S3 website endpoint.'},
+{d:0,q:'Ứng dụng chạy trên EC2 cần đọc/ghi một bảng DynamoDB. Đội bảo mật cấm lưu access key dài hạn trên máy chủ. Nên làm gì?',o:['Tạo IAM user, lưu access key vào biến môi trường','Gán IAM role qua instance profile cho EC2, policy chỉ cho phép truy cập bảng đó','Lưu access key trong file cấu hình đã mã hóa trên EBS','Dùng root account credentials vì có toàn quyền'],a:[1],e:'Instance profile cấp credentials tạm thời (STS) tự động xoay vòng qua instance metadata. Đây là cách chuẩn để EC2 gọi AWS API, kết hợp least privilege ở cấp tài nguyên.'},
+{d:0,q:'Doanh nghiệp có 40 AWS account trong AWS Organizations. Cần đảm bảo không account nào (kể cả admin của account đó) tắt được CloudTrail. Giải pháp nào ít công vận hành nhất?',o:['Tạo IAM policy deny trong từng account','Áp Service Control Policy (SCP) deny cloudtrail:StopLogging và cloudtrail:DeleteTrail ở root/OU','Dùng AWS Config rule để phát hiện và bật lại CloudTrail','Cấu hình EventBridge gửi cảnh báo khi CloudTrail bị tắt'],a:[1],e:'SCP giới hạn quyền tối đa của mọi principal trong account thành viên, kể cả admin, và áp một lần ở cấp OU/root. IAM policy trong từng account có thể bị admin account đó gỡ. Config và EventBridge chỉ phát hiện sau khi sự việc đã xảy ra.'},
+{d:0,q:'Một RDS for MySQL đang chạy chưa bật mã hóa at-rest. Yêu cầu tuân thủ bắt buộc mã hóa. Cách làm đúng là gì?',o:['Sửa DB instance, tích chọn "Enable encryption"','Tạo snapshot, copy snapshot với tùy chọn mã hóa bằng KMS key, rồi restore thành DB instance mới','Tạo read replica có mã hóa từ instance chưa mã hóa','Bật SSL/TLS cho kết nối tới DB'],a:[1],e:'Không thể bật mã hóa trực tiếp cho RDS instance đang chạy, và read replica của instance chưa mã hóa cũng không được mã hóa. Phải snapshot → copy có mã hóa → restore. TLS chỉ mã hóa dữ liệu khi truyền (in-transit).'},
+{d:0,q:'Ứng dụng cần lưu mật khẩu database và tự động xoay vòng mật khẩu 30 ngày một lần mà không phải viết nhiều code. Dịch vụ nào phù hợp nhất?',o:['AWS Secrets Manager','SSM Parameter Store (SecureString)','AWS KMS','S3 bucket mã hóa SSE-KMS'],a:[0],e:'Secrets Manager có sẵn cơ chế rotation (dùng Lambda dựng sẵn cho RDS, Aurora, Redshift, DocumentDB). Parameter Store lưu được secret nhưng không có rotation tích hợp. KMS quản lý khóa chứ không lưu secret.'},
+{d:0,q:'Ứng dụng web sau Application Load Balancer liên tục bị tấn công SQL injection và một số IP gửi hàng nghìn request mỗi phút. Giải pháp nào xử lý được cả hai?',o:['Security group chặn cổng 80','AWS Shield Standard','AWS WAF gắn vào ALB với managed rule SQLi và rate-based rule','Network ACL chặn toàn bộ dải IP lạ'],a:[2],e:'WAF hoạt động ở lớp 7: managed rule group bắt SQL injection, rate-based rule tự chặn IP vượt ngưỡng. Shield Standard chống DDoS lớp 3/4. SG và NACL không đọc được nội dung HTTP.'},
+{d:0,q:'EC2 trong private subnet cần tải file từ S3 cùng region. Chính sách cấm lưu lượng đi qua internet. Giải pháp nào phù hợp?',o:['Đặt NAT Gateway ở public subnet','Tạo Gateway VPC endpoint cho S3 và thêm route vào route table của private subnet','Gắn Elastic IP cho EC2','Dùng S3 Transfer Acceleration'],a:[1],e:'Gateway endpoint cho S3 (và DynamoDB) đưa lưu lượng đi trong mạng AWS, không qua internet, và miễn phí. NAT Gateway đi tới endpoint công khai của S3 và tốn phí xử lý dữ liệu.'},
+{d:0,q:'Công ty có hàng trăm bucket S3 và cần tự động phát hiện bucket nào đang chứa dữ liệu cá nhân (số CCCD, thẻ tín dụng). Dịch vụ nào phù hợp?',o:['Amazon GuardDuty','Amazon Inspector','Amazon Macie','AWS Trusted Advisor'],a:[2],e:'Macie dùng machine learning và pattern matching để tìm dữ liệu nhạy cảm (PII) trong S3. GuardDuty phát hiện mối đe dọa từ log. Inspector quét lỗ hổng EC2, ECR và Lambda.'},
+{d:0,q:'Phát hiện một địa chỉ IP cụ thể đang dò quét các EC2 trong một subnet. Cần chặn ngay IP đó cho toàn subnet. Cách nào đúng?',o:['Thêm rule deny vào security group','Thêm rule DENY cho IP đó vào Network ACL của subnet, với số thứ tự nhỏ hơn các rule allow','Xóa Internet Gateway','Bật VPC Flow Logs'],a:[1],e:'Security group chỉ có rule allow, không có deny. NACL có rule deny và được đánh giá theo thứ tự số tăng dần, nên rule deny phải đứng trước rule allow. Flow Logs chỉ ghi log.'},
+{d:1,q:'Hệ thống nhận đơn hàng bị quá tải vào giờ cao điểm, làm mất đơn khi backend xử lý không kịp. Kiến trúc nào giải quyết tốt nhất?',o:['Tăng instance type cho backend','Đặt SQS queue giữa frontend và backend, Auto Scaling nhóm worker theo độ dài queue','Dùng SNS gửi thẳng đơn hàng tới backend','Lưu đơn vào EBS rồi xử lý sau bằng cron'],a:[1],e:'SQS tách rời (decouple) hai tầng và giữ message tới 14 ngày, nên không mất đơn khi backend chậm. Scale worker theo ApproximateNumberOfMessagesVisible giúp xử lý kịp đỉnh tải. SNS đẩy (push) nên không đệm được.'},
+{d:1,q:'Database RDS PostgreSQL production cần tự động failover khi một AZ gặp sự cố, không phải sửa connection string. Chọn gì?',o:['Tạo read replica ở AZ khác','Bật Multi-AZ deployment','Chụp snapshot mỗi giờ','Dùng RDS Proxy'],a:[1],e:'Multi-AZ duy trì standby đồng bộ ở AZ khác. Khi có sự cố, RDS tự chuyển DNS endpoint sang standby. Read replica nhân bản bất đồng bộ, phải promote thủ công và có endpoint khác.'},
+{d:1,q:'Hệ thống giao dịch chứng khoán cần xử lý lệnh đúng thứ tự gửi và không xử lý trùng một lệnh. Dịch vụ nào phù hợp?',o:['SQS Standard queue','SQS FIFO queue với message group ID','SNS Standard topic','Kinesis Data Firehose'],a:[1],e:'FIFO queue đảm bảo thứ tự trong mỗi message group và exactly-once processing (deduplication trong 5 phút). Standard queue chỉ đảm bảo at-least-once và thứ tự best-effort.'},
+{d:1,q:'Yêu cầu DR: RTO dưới 10 phút. Region dự phòng phải luôn có phiên bản thu nhỏ của toàn bộ hệ thống đang chạy, khi có sự cố chỉ cần scale up và chuyển DNS. Đây là chiến lược nào?',o:['Backup and restore','Pilot light','Warm standby','Multi-site active/active'],a:[2],e:'Warm standby chạy đầy đủ stack ở quy mô nhỏ nên chỉ cần scale out. Pilot light chỉ chạy phần lõi (thường là DB), app server phải khởi tạo khi có sự cố nên RTO dài hơn. Multi-site đắt nhất và phục vụ traffic thật ở cả hai nơi.'},
+{d:1,q:'Tầng web stateless chạy trên EC2. Cần chịu được sự cố mất một AZ và tự thay instance hỏng. Thiết kế nào đúng?',o:['Một EC2 instance lớn với EBS snapshot hằng ngày','Auto Scaling group trải trên ít nhất 2 AZ, phía trước là Application Load Balancer với health check','Hai EC2 trong cùng AZ dùng Elastic IP','EC2 trong placement group dạng cluster'],a:[1],e:'ASG nhiều AZ kết hợp ALB health check sẽ loại instance hỏng, thay instance mới và phân phối lại khi một AZ gặp sự cố. Cluster placement group dồn mọi thứ vào một AZ, ngược với mục tiêu.'},
+{d:1,q:'Nhiều EC2 Linux ở các AZ khác nhau cần cùng đọc/ghi một hệ thống file dùng chung theo chuẩn NFS. Chọn dịch vụ nào?',o:['Amazon EBS Multi-Attach','Amazon EFS','Amazon S3','Amazon FSx for Windows File Server'],a:[1],e:'EFS là NFS managed, mount được từ nhiều AZ, tự co giãn dung lượng. EBS Multi-Attach chỉ dùng trong một AZ, với io1/io2 và cần file system hỗ trợ cluster. FSx for Windows dùng SMB.'},
+{d:1,q:'Muốn khi website chính gặp sự cố, người dùng tự động được chuyển sang trang bảo trì tĩnh host trên S3. Cấu hình Route 53 nào?',o:['Simple routing với hai record','Failover routing: record primary có health check, record secondary trỏ tới S3 website','Weighted routing 50/50','Geolocation routing'],a:[1],e:'Failover routing trả record secondary khi health check của primary báo không khỏe. Weighted 50/50 vẫn gửi một nửa traffic tới site hỏng.'},
+{d:1,m:2,q:'Ảnh upload lên S3 kích hoạt Lambda để tạo thumbnail. Khi Lambda lỗi tạm thời, một số sự kiện bị mất. Chọn 2 bước để không mất sự kiện.',o:['Cho S3 event notification gửi vào SQS queue, Lambda đọc từ queue','Cấu hình dead-letter queue (redrive policy) cho các message xử lý thất bại nhiều lần','Tăng memory cho Lambda lên tối đa','Bật S3 Transfer Acceleration','Bật S3 Versioning'],a:[0,1],e:'SQS giữ message cho tới khi Lambda xử lý thành công, lỗi tạm thời sẽ được retry. DLQ giữ lại message lỗi liên tục để điều tra, không bị xóa mất. Memory, Transfer Acceleration và Versioning không liên quan tới việc mất sự kiện.'},
+{d:2,q:'RDS MySQL bị chậm vì đội BI chạy nhiều truy vấn báo cáo nặng song song với giao dịch. Giải pháp nào ít thay đổi ứng dụng nhất?',o:['Tạo read replica và trỏ công cụ báo cáo vào đó','Chuyển sang DynamoDB','Bật Multi-AZ để chia tải đọc','Tăng storage lên gấp đôi'],a:[0],e:'Read replica gánh tải đọc mà không đụng vào primary. Standby của Multi-AZ (dạng instance) không nhận traffic đọc. Chuyển sang DynamoDB đòi viết lại ứng dụng.'},
+{d:2,q:'Website có người dùng khắp thế giới, server đặt tại Singapore. Người dùng châu Âu than tải ảnh và CSS chậm. Cải thiện nhanh nhất bằng gì?',o:['Amazon CloudFront với origin là server hiện tại','Mở thêm region ở châu Âu và đồng bộ DB','Tăng instance type','AWS Direct Connect'],a:[0],e:'CloudFront cache nội dung ở edge location gần người dùng, giảm latency mà không phải dựng lại hạ tầng. Direct Connect dùng cho kết nối từ on-prem, không phục vụ người dùng internet.'},
+{d:2,q:'Người dùng ở nhiều châu lục upload file vài GB vào một bucket S3 ở us-east-1, tốc độ upload rất chậm. Giải pháp nào?',o:['Bật S3 Transfer Acceleration','Đổi sang S3 One Zone-IA','Tạo bucket ở mọi region','Dùng CloudFront signed cookies'],a:[0],e:'Transfer Acceleration cho dữ liệu vào edge location gần nhất rồi đi trên backbone AWS tới bucket. Nên kết hợp multipart upload cho file lớn. Storage class không ảnh hưởng tốc độ upload.'},
+{d:2,q:'Bảng DynamoDB phục vụ leaderboard game với lượng đọc rất lớn, cần độ trễ đọc ở mức micro giây và không muốn sửa nhiều code. Chọn gì?',o:['ElastiCache for Memcached','DynamoDB Accelerator (DAX)','Tăng read capacity unit','DynamoDB Streams'],a:[1],e:'DAX là cache in-memory dành riêng cho DynamoDB, tương thích API nên chỉ cần đổi client, độ trễ ở mức micro giây. ElastiCache đòi tự viết logic cache. Tăng RCU vẫn ở mức mili giây.'},
+{d:2,q:'Cụm HPC mô phỏng thời tiết cần độ trễ mạng giữa các node thấp nhất và throughput cao nhất. Bố trí EC2 thế nào?',o:['Spread placement group','Partition placement group','Cluster placement group trong một AZ','Trải đều trên 3 AZ'],a:[2],e:'Cluster placement group đặt các instance sát nhau trong một AZ, cho độ trễ thấp và băng thông cao (nên kèm Enhanced Networking/EFA). Spread và partition ưu tiên cách ly lỗi.'},
+{d:2,q:'Cần thu clickstream thời gian thực từ hàng triệu người dùng, cho nhiều ứng dụng đọc song song và có thể đọc lại dữ liệu của 24 giờ trước. Chọn gì?',o:['Amazon SQS','Amazon Kinesis Data Streams','Amazon SNS','AWS Batch'],a:[1],e:'Kinesis Data Streams lưu bản ghi theo thời gian retention (mặc định 24 giờ, tối đa 365 ngày), nhiều consumer đọc độc lập và replay được. SQS xóa message sau khi xử lý nên không có replay.'},
+{d:2,q:'Database tự quản trên EC2 cần trên 100.000 IOPS ổn định với độ trễ dưới mili giây. Loại EBS nào phù hợp?',o:['gp3','st1 (Throughput Optimized HDD)','sc1 (Cold HDD)','io2 Block Express'],a:[3],e:'io2 Block Express đạt tối đa 256.000 IOPS mỗi volume với độ trễ dưới mili giây. gp3 tối đa 80.000 IOPS (trước 09/2025 là 16.000). st1 và sc1 là HDD, phù hợp đọc tuần tự chứ không phải IOPS cao.'},
+{d:3,q:'Công ty chạy EC2 24/7 ổn định trong 3 năm tới, nhưng có thể đổi instance family, đổi region hoặc chuyển một phần sang Fargate. Mô hình mua nào tiết kiệm mà vẫn linh hoạt?',o:['Standard Reserved Instances','Compute Savings Plans','Spot Instances','Dedicated Hosts'],a:[1],e:'Compute Savings Plans cam kết chi tiêu $/giờ, áp dụng cho mọi instance family, region và cả Fargate, Lambda. Standard RI gắn với instance family và region. Spot có thể bị thu hồi.'},
+{d:3,q:'Job xử lý video hằng đêm có thể dừng giữa chừng và chạy tiếp từ checkpoint, không có hạn chót gấp. Cách chạy rẻ nhất?',o:['On-Demand Instances','Reserved Instances 1 năm','Spot Instances','Dedicated Instances'],a:[2],e:'Spot rẻ hơn On-Demand tới khoảng 90%. Hợp với workload chịu được gián đoạn và có checkpoint. RI không có lợi vì job chỉ chạy vài giờ mỗi ngày.'},
+{d:3,q:'Bucket S3 chứa dữ liệu mà mức độ truy cập thay đổi thất thường, không dự đoán được. Muốn giảm chi phí mà không phải tự viết lifecycle rule. Chọn storage class nào?',o:['S3 Standard','S3 Intelligent-Tiering','S3 Standard-IA','S3 Glacier Flexible Retrieval'],a:[1],e:'Intelligent-Tiering tự chuyển object giữa các tầng theo tần suất truy cập thực tế, không tính phí retrieval. Standard-IA tính phí mỗi lần lấy dữ liệu, sẽ tốn hơn nếu dữ liệu bất ngờ được đọc nhiều.'},
+{d:3,q:'Log phải lưu 7 năm theo quy định, gần như không bao giờ đọc. Nếu cần thì chấp nhận chờ tới 48 giờ. Phương án rẻ nhất?',o:['S3 Standard-IA','S3 Glacier Instant Retrieval','S3 Glacier Deep Archive, chuyển bằng lifecycle rule','EBS sc1'],a:[2],e:'Deep Archive là storage class rẻ nhất, thời gian lấy dữ liệu khoảng 12 giờ (Standard) hoặc 48 giờ (Bulk). Glacier Instant Retrieval dành cho dữ liệu cần lấy ra trong mili giây nên đắt hơn.'},
+{d:3,q:'Hóa đơn cho thấy NAT Gateway tốn rất nhiều phí xử lý dữ liệu, chủ yếu do EC2 trong private subnet đọc/ghi S3 và DynamoDB. Cách giảm chi phí hiệu quả nhất?',o:['Chuyển EC2 sang public subnet','Tạo gateway VPC endpoint cho S3 và DynamoDB','Thay NAT Gateway bằng NAT instance lớn hơn','Bật S3 Requester Pays'],a:[1],e:'Gateway endpoint cho S3 và DynamoDB không tính phí và đưa traffic ra khỏi NAT Gateway, vốn tính phí theo mỗi GB xử lý. Chuyển EC2 sang public subnet làm giảm bảo mật.'},
+{d:3,m:2,q:'Môi trường dev/test gồm EC2 và RDS chỉ dùng trong giờ hành chính, nhiều instance đang dư cấu hình. Chọn 2 biện pháp giảm chi phí.',o:['Mua Reserved Instances 3 năm trả trước toàn bộ','Tự động stop EC2/RDS ngoài giờ làm việc (Instance Scheduler hoặc EventBridge Scheduler)','Right-size instance theo khuyến nghị của AWS Compute Optimizer','Chuyển sang Dedicated Hosts','Bật Multi-AZ cho RDS dev'],a:[1,2],e:'Tắt ngoài giờ cắt khoảng 65–70% số giờ chạy. Compute Optimizer chỉ ra instance quá lớn so với tải thực tế. RI 3 năm không hợp vì tài nguyên chỉ chạy một phần thời gian. Multi-AZ làm chi phí tăng gấp đôi.'}
+];
+Q.forEach((x,i)=>x.id=i);
+const K='saa-c03-quiz-v1',L='ABCDE';
+let S;
+const fresh=(mode,shuf)=>{const o=Q.map(x=>x.id);if(shuf)for(let i=o.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[o[i],o[j]]=[o[j],o[i]]}return{mode,order:o,ans:{},chk:{},cur:0,done:false,end:mode==='exam'?Date.now()+3600e3:null}};
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||!Array.isArray(S.order)||S.order.length!==Q.length)S=fresh('practice',false);
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const same=(a,b)=>a&&a.length===b.length&&a.every(v=>b.includes(v));
+const ok=id=>same(S.ans[id],Q[id].a);
+const shown=id=>S.done||(S.mode==='practice'&&S.chk[id]);
+function strip(){
+  $('strip').innerHTML=S.order.map((id,i)=>{let c=[];if(i===S.cur)c.push('cur');if(S.ans[id]?.length)c.push('ans');if(shown(id))c.push(ok(id)?'r':'w');return `<button class="${c.join(' ')}" data-go="${i}" aria-label="Câu ${i+1}">${i+1}</button>`}).join('');
+  const b=$('strip').children[S.cur];if(b)b.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function card(){
+  const id=S.order[S.cur],x=Q[id],sel=S.ans[id]||[],rev=shown(id),multi=!!x.m;
+  const opts=x.o.map((t,i)=>{let c='opt';if(sel.includes(i))c+=' sel';if(rev){if(x.a.includes(i))c+=' good';else if(sel.includes(i))c+=' bad'}
+    return `<label class="${c}"><input type="${multi?'checkbox':'radio'}" name="o" value="${i}" ${sel.includes(i)?'checked':''} ${rev?'disabled':''}><span class="k">${L[i]}</span><span>${t}</span></label>`}).join('');
+  const exp=rev?`<div class="exp"><b class="v ${ok(id)?'r':'w'}">${ok(id)?'Đúng.':(sel.length?'Chưa đúng.':'Chưa trả lời.')}</b> Đáp án: ${x.a.map(i=>L[i]).join(', ')}<p>${x.e}</p></div>`:'';
+  const last=S.cur===Q.length-1;
+  let act='';
+  if(!S.done){
+    if(S.mode==='practice'&&!S.chk[id])act=`<button class="pri" id="check" ${sel.length!==(x.m||1)?'disabled':''}>Kiểm tra</button>`;
+    act+=`<button id="submit">Nộp bài</button>`;
+  }
+  $('card').innerHTML=`<div class="card"><div class="num">${String(S.cur+1).padStart(2,'0')}<small>trên ${Q.length} câu</small></div>
+  <div class="${rev?'lock':''}"><span class="dom">Domain ${x.d+1} · ${D[x.d]}</span>${multi?`<span class="tag">Chọn ${x.m}</span>`:''}
+  <p class="q">${x.q}</p><div class="opts" role="${multi?'group':'radiogroup'}">${opts}</div>${exp}
+  <div class="nav"><button id="prev" ${S.cur?'':'disabled'}>Câu trước</button>${act}<span class="sp"></span><button ${last?'disabled':''} id="next" class="${S.mode==='exam'||S.chk[id]||S.done?'pri':''}">Câu sau</button></div></div></div>`;
+}
+function result(){
+  if(!S.done){$('result').innerHTML='';return}
+  const n=Q.filter(x=>ok(x.id)).length,p=n/Q.length;
+  let tw=0,ts=0;
+  const rows=D.map((d,i)=>{const qs=Q.filter(x=>x.d===i),r=qs.filter(x=>ok(x.id)).length,pc=r/qs.length;tw+=W[i];ts+=W[i]*pc;
+    return `<div class="row"><span>${i+1}. ${d} <span style="color:var(--mute)">(${W[i]}%)</span></span><div class="bar"><i class="${pc<.72?'lo':''}" style="width:${pc*100}%"></i></div><span>${r}/${qs.length}</span></div>`}).join('');
+  const scaled=Math.round(100+900*ts/tw),pass=scaled>=720;
+  const wrong=S.order.map((id,i)=>ok(id)?'':`<button data-go="${i}">Câu ${i+1}</button>`).join('');
+  $('result').innerHTML=`<div class="res"><h2>${pass?'Đạt ngưỡng an toàn':'Chưa đạt, cần ôn thêm'}</h2>
+  <div class="big"><div><b class="${pass?'pass':'fail'}">${n}/${Q.length}</b>câu đúng</div><div><b>${Math.round(p*100)}%</b>tỉ lệ đúng</div><div><b>${scaled}</b>quy đổi ước tính (đạt 720)</div></div>
+  ${rows}${wrong?`<p style="margin:18px 0 0;font-weight:700">Xem lại câu sai hoặc bỏ trống</p><div class="wrong">${wrong}</div>`:''}</div>`;
+}
+function top(){$('m-practice').className=S.mode==='practice'?'on':'';$('m-exam').className=S.mode==='exam'?'on':'';tick()}
+function tick(){
+  if(S.mode!=='exam'||S.done||!S.end){$('timer').textContent='';return}
+  const s=Math.max(0,Math.round((S.end-Date.now())/1000));
+  $('timer').textContent=`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+  if(s===0){S.done=true;save();render()}
+}
+function render(){top();strip();card();result()}
+function go(i){S.cur=Math.max(0,Math.min(Q.length-1,i));save();render()}
+document.addEventListener('change',e=>{
+  if(e.target.name!=='o'||S.done)return;const id=S.order[S.cur],x=Q[id],v=+e.target.value;
+  if(S.mode==='practice'&&S.chk[id])return;
+  if(x.m){let a=(S.ans[id]||[]).filter(k=>k!==v);if(e.target.checked){a.push(v);if(a.length>x.m)a.shift()}S.ans[id]=a}else S.ans[id]=[v];
+  save();render();
+});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.go){go(+t.dataset.go);if(S.done)window.scrollTo({top:0,behavior:'smooth'});return}
+  const id=S.order[S.cur];
+  switch(t.id){
+    case'prev':go(S.cur-1);break;
+    case'next':go(S.cur+1);break;
+    case'check':S.chk[id]=true;save();render();break;
+    case'submit':{const left=Q.length-S.order.filter(i=>S.ans[i]?.length).length;
+      if(left&&!t.dataset.sure){t.dataset.sure=1;t.textContent=`Còn ${left} câu trống, bấm lần nữa để nộp`;return}
+      S.done=true;save();render();$('result').scrollIntoView({behavior:'smooth'});break}
+    case'm-practice':if(S.mode!=='practice'){S=fresh('practice',false);save();render()}break;
+    case'm-exam':if(S.mode!=='exam'||S.done){S=fresh('exam',true);save();render()}break;
+    case'shuffle':S=fresh(S.mode,true);save();render();window.scrollTo({top:0});break;
+  }
+});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight')go(S.cur+1);if(e.key==='ArrowLeft')go(S.cur-1)});
+const clock=setInterval(tick,1000);
+render();
+}
+</script>
+</body>
+</html>

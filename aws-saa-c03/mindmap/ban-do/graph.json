@@ -1,0 +1,1032 @@
+{
+ "nut": [
+  {
+   "id": "hong-hoc",
+   "ten": "Phần cứng nào rồi cũng hỏng",
+   "giai_thich": "Không ngăn được hỏng hóc, nên phải có bản thay thế ở nơi không hỏng cùng lúc.",
+   "loai": "y_tuong"
+  },
+  {
+   "id": "may-chet",
+   "hoi": "Máy chạy web hỏng thì sao?",
+   "muc_de_thi": [
+    "2.2-S4",
+    "2.2-K8",
+    "2.1-K9"
+   ],
+   "loai": "van_de"
+  },
+  {
+   "id": "mat-phien",
+   "hoi": "Máy bị thay thì phiên đăng nhập lưu trong máy đi đâu?",
+   "muc_de_thi": [
+    "2.1-K4"
+   ],
+   "loai": "van_de"
+  },
+  {
+   "id": "chung-phan-cung",
+   "hoi": "Nhiều máy ảo nằm chung một phần cứng, nó hỏng thì sao?",
+   "muc_de_thi": [
+    "2.2-S4"
+   ],
+   "loai": "van_de"
+  },
+  {
+   "id": "az-sap",
+   "hoi": "Cả một AZ ngừng hoạt động thì sao?",
+   "muc_de_thi": [
+    "2.2-K1",
+    "2.2-S2",
+    "1.1-K3",
+    "4.4-S1"
+   ],
+   "loai": "van_de"
+  },
+  {
+   "id": "db-mot-may",
+   "hoi": "Web có máy thay, còn database chạy một máy thì sao?",
+   "muc_de_thi": [
+    "2.2-K6",
+    "2.2-S4"
+   ],
+   "loai": "van_de"
+  },
+  {
+   "id": "db-qua-tai-doc",
+   "hoi": "Bản dự phòng không đọc được, vậy tải đọc tăng thì làm sao?",
+   "muc_de_thi": [
+    "2.1-K15",
+    "3.3-K7",
+    "3.3-S1",
+    "4.3-K8"
+   ],
+   "loai": "van_de"
+  },
+  {
+   "id": "doc-du-lieu-cu",
+   "hoi": "Bản sao đến trễ, người dùng đọc phải dữ liệu cũ thì sao?",
+   "cho_y_tuong": "trang-thai",
+   "loai": "van_de"
+  },
+  {
+   "id": "dia-hong",
+   "hoi": "Dữ liệu đặt ở đâu thì sống sót khi phần cứng hỏng?",
+   "muc_de_thi": [
+    "2.2-K11",
+    "2.2-S5"
+   ],
+   "loai": "van_de"
+  },
+  {
+   "id": "ket-trong-az",
+   "hoi": "Ổ đĩa bị khóa trong một AZ, làm sao đưa dữ liệu ra ngoài?",
+   "muc_de_thi": [
+    "2.2-S5",
+    "1.3-S5"
+   ],
+   "loai": "van_de"
+  },
+  {
+   "id": "xoa-nham",
+   "hoi": "Bản sao chép luôn cả thao tác sai, vậy xóa nhầm thì cứu thế nào?",
+   "muc_de_thi": [
+    "1.3-K2",
+    "1.3-S5",
+    "4.1-K5",
+    "4.3-S1"
+   ],
+   "loai": "van_de"
+  },
+  {
+   "id": "region-sap",
+   "hoi": "Cả Region gặp nạn, chấp nhận mất bao nhiêu dữ liệu và ngừng bao lâu?",
+   "giai_thich": "RPO là lượng dữ liệu chấp nhận mất, RTO là thời gian chấp nhận ngừng. Càng gần 0 càng đắt.",
+   "muc_de_thi": [
+    "2.2-K4",
+    "2.2-S6",
+    "2.2-S3"
+   ],
+   "loai": "van_de"
+  },
+  {
+   "id": "du-lieu-sang-region",
+   "hoi": "Làm sao dữ liệu có sẵn ở Region kia trước khi sự cố xảy ra?",
+   "muc_de_thi": [
+    "2.2-S5",
+    "1.3-S5"
+   ],
+   "loai": "van_de"
+  },
+  {
+   "id": "dan-nguoi-dung",
+   "hoi": "Hệ thống dự phòng đã chạy, ai dẫn người dùng sang đó?",
+   "muc_de_thi": [
+    "2.2-K6",
+    "2.2-K1"
+   ],
+   "loai": "van_de"
+  },
+  {
+   "id": "duong-noi-dut",
+   "hoi": "Đường riêng nối công ty với AWS bị đứt thì sao?",
+   "muc_de_thi": [
+    "3.4-K4",
+    "4.4-S2"
+   ],
+   "loai": "van_de"
+  },
+  {
+   "id": "nhieu-may-sau-lb",
+   "ten": "Nhiều máy sau một cửa vào",
+   "cach_chay": "Load balancer chỉ gửi request tới máy còn khỏe; Auto Scaling thay máy hỏng.",
+   "duoc": "Một máy chết, người dùng không bị gián đoạn lâu",
+   "mat": "Trả tiền nhiều máy, và máy nào cũng có thể bị thay bất cứ lúc nào",
+   "doc_them": "01-compute-services.md > Health Checks",
+   "loai": "co_che"
+  },
+  {
+   "id": "phien-ra-ngoai",
+   "ten": "Đưa phiên ra ngoài máy",
+   "cach_chay": "Phiên nằm ở kho dùng chung, máy nào cũng đọc được.",
+   "duoc": "Máy nào cũng thay thế được cho nhau",
+   "mat": "Thêm một kho phải vận hành và phải giữ cho sẵn sàng",
+   "doc_them": "C-kien-truc-web-app.md > Sticky Sessions",
+   "loai": "co_che"
+  },
+  {
+   "id": "giu-nguoi-dung-mot-may",
+   "ten": "Giữ mỗi người dùng ở một máy",
+   "cach_chay": "Load balancer dùng cookie để luôn gửi một người về cùng một máy.",
+   "duoc": "Không phải sửa ứng dụng",
+   "mat": "Máy đó chết thì phiên vẫn mất, tải chia không đều",
+   "doc_them": "C-kien-truc-web-app.md > Sticky Sessions",
+   "loai": "co_che"
+  },
+  {
+   "id": "tach-phan-cung",
+   "ten": "Đặt máy trên phần cứng riêng biệt",
+   "cach_chay": "Placement group kiểu spread xếp mỗi máy lên một phần cứng khác nhau.",
+   "duoc": "Một phần cứng hỏng chỉ mất một máy",
+   "mat": "Số máy mỗi AZ bị giới hạn",
+   "doc_them": "01-compute-services.md > Spread Placement Group",
+   "loai": "co_che"
+  },
+  {
+   "id": "trai-nhieu-az",
+   "ten": "Trải hệ thống ra ít nhất hai AZ",
+   "cach_chay": "Các AZ đủ xa để không cùng gặp nạn, đủ gần để nối nhau với độ trễ thấp.",
+   "duoc": "Mất một AZ, phần còn lại vẫn phục vụ",
+   "mat": "Phải nhân đôi cả những thứ nằm trong từng AZ, như NAT Gateway",
+   "doc_them": "A-nen-tang-kien-truc.md > Availability Zones",
+   "loai": "co_che"
+  },
+  {
+   "id": "ban-sao-dong-bo",
+   "ten": "Bản sao đồng bộ ở AZ khác",
+   "cach_chay": "Ghi xong ở cả hai nơi mới báo thành công; primary hỏng thì tự chuyển sang standby.",
+   "duoc": "Không mất dữ liệu đã ghi, ứng dụng giữ nguyên tên DNS",
+   "mat": "Ghi phải chờ thêm; trả tiền cho standby mà không đọc được",
+   "doc_them": "03-database-services.md > Read Replicas vs Multi-AZ",
+   "loai": "co_che"
+  },
+  {
+   "id": "kho-chung-nhieu-ban",
+   "ten": "Tách máy xử lý khỏi kho dữ liệu nhiều bản",
+   "cach_chay": "Sáu bản dữ liệu trên ba AZ; các máy replica dùng chung kho đó.",
+   "duoc": "Chuyển máy nhanh hơn, và replica dự phòng đọc được luôn",
+   "mat": "Chỉ dùng được với engine tương thích MySQL và PostgreSQL",
+   "doc_them": "03-database-services.md > Aurora High Availability",
+   "loai": "co_che"
+  },
+  {
+   "id": "ban-sao-bat-dong-bo",
+   "ten": "Bản sao bất đồng bộ để đọc",
+   "cach_chay": "Báo thành công ngay ở primary, chép sang bản sao sau.",
+   "duoc": "Ghi không phải chờ, chia được tải đọc, đặt được ở Region khác",
+   "mat": "Bản sao có thể trễ; muốn dùng thay primary phải promote thủ công",
+   "doc_them": "03-database-services.md > Read Replicas vs Multi-AZ",
+   "loai": "co_che"
+  },
+  {
+   "id": "o-trong-may",
+   "ten": "Ổ nằm ngay trong máy vật lý",
+   "cach_chay": "Đọc ghi thẳng vào đĩa gắn trên máy chủ, không qua mạng.",
+   "duoc": "IOPS rất cao",
+   "mat": "Stop hoặc terminate là mất dữ liệu",
+   "doc_them": "01-compute-services.md > Instance Store",
+   "loai": "co_che"
+  },
+  {
+   "id": "o-trong-mot-az",
+   "ten": "Ổ nối qua mạng trong một AZ",
+   "cach_chay": "Ổ tách khỏi máy, tháo ra gắn sang máy khác cùng AZ được.",
+   "duoc": "Máy hỏng, dữ liệu vẫn còn",
+   "mat": "Không gắn được cho máy ở AZ khác",
+   "doc_them": "02-storage-services.md > EBS Characteristics",
+   "loai": "co_che"
+  },
+  {
+   "id": "chep-nhieu-az",
+   "ten": "Tự chép dữ liệu ra nhiều AZ",
+   "cach_chay": "Dịch vụ giữ dữ liệu ở nhiều AZ, bạn không phải tự nhân bản.",
+   "duoc": "Mất một AZ vẫn đọc được",
+   "mat": "Không dùng làm ổ khởi động như EBS; vẫn nằm trong một Region",
+   "doc_them": "14-so-sanh-services.md > S3 vs EBS vs EFS",
+   "loai": "co_che"
+  },
+  {
+   "id": "chup-o-dia",
+   "ten": "Chụp ổ đĩa thành snapshot",
+   "cach_chay": "Bản chụp được cất ngoài AZ, mỗi lần chỉ lưu khối đã đổi, rồi tạo ổ mới ở nơi khác.",
+   "duoc": "Chuyển được sang AZ khác, copy được sang Region khác",
+   "mat": "Chỉ quay về được lúc chụp, thay đổi sau đó bị mất",
+   "doc_them": "02-storage-services.md > EBS Snapshots",
+   "loai": "co_che"
+  },
+  {
+   "id": "quay-ve-qua-khu",
+   "ten": "Giữ lại các trạng thái cũ",
+   "cach_chay": "Lưu phiên bản hoặc bản sao lưu theo thời gian để khôi phục về trước lúc sai.",
+   "duoc": "Cứu được cả lỗi do con người và ứng dụng",
+   "mat": "Tốn chỗ chứa bản cũ, khôi phục mất thời gian",
+   "doc_them": "03-database-services.md > Backup Strategy",
+   "loai": "co_che"
+  },
+  {
+   "id": "dr-sao-luu",
+   "ten": "Backup & Restore",
+   "cach_chay": "Chỉ giữ bản sao lưu ở Region khác, gặp nạn mới dựng lại hệ thống.",
+   "duoc": "Rẻ nhất",
+   "mat": "Ngừng hàng giờ đến hàng ngày, mất dữ liệu cỡ giờ",
+   "doc_them": "P-architecture-diagrams.md > DR Strategy Comparison Table",
+   "loai": "co_che"
+  },
+  {
+   "id": "dr-moi-lua",
+   "ten": "Pilot Light",
+   "cach_chay": "Dữ liệu luôn được chép sang, còn tầng ứng dụng tắt, khi cần mới bật.",
+   "duoc": "Chạy lại trong hàng chục phút",
+   "mat": "Phải trả tiền giữ phần dữ liệu luôn chạy",
+   "doc_them": "P-architecture-diagrams.md > DR Strategy Comparison Table",
+   "loai": "co_che"
+  },
+  {
+   "id": "dr-ban-thu-nho",
+   "ten": "Warm Standby",
+   "cach_chay": "Một bản thu nhỏ của cả hệ thống luôn chạy, khi cần thì phóng to.",
+   "duoc": "Chạy lại trong vài phút, mất dữ liệu cỡ giây",
+   "mat": "Trả tiền thường xuyên cho hệ thống thứ hai",
+   "doc_them": "P-architecture-diagrams.md > DR Strategy Comparison Table",
+   "loai": "co_che"
+  },
+  {
+   "id": "dr-cung-chay",
+   "ten": "Multi-Site Active-Active",
+   "cach_chay": "Hai Region cùng phục vụ người dùng, một bên mất thì bên kia gánh.",
+   "duoc": "Gần như không ngừng, gần như không mất dữ liệu",
+   "mat": "Đắt nhất, phải xử lý việc ghi ở nhiều nơi",
+   "doc_them": "P-architecture-diagrams.md > DR Strategy Comparison Table",
+   "loai": "co_che"
+  },
+  {
+   "id": "chep-lien-region",
+   "ten": "Chép dữ liệu liên tục sang Region khác",
+   "cach_chay": "Sao chép bất đồng bộ, vì chờ Region ở xa xác nhận sẽ quá chậm.",
+   "duoc": "Region kia có dữ liệu gần như mới nhất",
+   "mat": "Vài thay đổi cuối có thể chưa kịp sang; tốn thêm chỗ chứa và truyền dữ liệu",
+   "doc_them": "02-storage-services.md > S3 REPLICATION",
+   "loai": "co_che"
+  },
+  {
+   "id": "doi-huong-dns",
+   "ten": "Đổi hướng bằng DNS",
+   "cach_chay": "Health check thấy bên chính hỏng thì DNS trả về địa chỉ bên dự phòng.",
+   "duoc": "Người dùng vẫn vào bằng tên miền cũ",
+   "mat": "Phải chờ phát hiện lỗi và chờ bản ghi DNS cũ hết hạn",
+   "doc_them": "04-networking-services.md > Failover Routing",
+   "loai": "co_che"
+  },
+  {
+   "id": "duong-du-phong",
+   "ten": "Thêm một đường đi khác loại",
+   "cach_chay": "Direct Connect là đường chính, VPN qua Internet chờ sẵn.",
+   "duoc": "Đứt cáp vẫn còn kết nối, rẻ hơn thuê thêm một đường riêng",
+   "mat": "Khi chạy dự phòng thì băng thông thấp hơn, độ trễ kém ổn định",
+   "doc_them": "04-networking-services.md > VPN vs Direct Connect",
+   "loai": "co_che"
+  },
+  {
+   "ten": "EC2",
+   "ten_aws": "Amazon EC2",
+   "muc": "cot-loi",
+   "cong_dung": "Máy ảo",
+   "can_nho": [
+    {
+     "y": "Spread placement group: tối đa 7 máy mỗi AZ",
+     "nguon": "01-compute-services.md > Spread Placement Group"
+    }
+   ],
+   "id": "ec2",
+   "loai": "dich_vu"
+  },
+  {
+   "ten": "Auto Scaling Group",
+   "ten_aws": "Amazon EC2 Auto Scaling",
+   "muc": "cot-loi",
+   "cong_dung": "Giữ đủ số máy khỏe và co giãn theo tải",
+   "id": "asg",
+   "loai": "dich_vu"
+  },
+  {
+   "ten": "Elastic Load Balancing",
+   "ten_aws": "Elastic Load Balancing (ELB)",
+   "muc": "cot-loi",
+   "cong_dung": "Một cửa vào, chia tải cho nhiều máy",
+   "id": "elb",
+   "loai": "dich_vu"
+  },
+  {
+   "ten": "VPC",
+   "ten_aws": "Amazon VPC",
+   "muc": "cot-loi",
+   "cong_dung": "Mạng riêng trong AWS",
+   "id": "vpc",
+   "loai": "dich_vu"
+  },
+  {
+   "ten": "RDS",
+   "ten_aws": "Amazon RDS",
+   "muc": "cot-loi",
+   "cong_dung": "Database quan hệ được AWS vận hành",
+   "can_nho": [
+    {
+     "y": "Multi-AZ chuyển máy trong 60-120 giây",
+     "nguon": "03-database-services.md > Multi-AZ Deployment"
+    },
+    {
+     "y": "Backup tự động giữ 0-35 ngày",
+     "nguon": "03-database-services.md > Automated Backups"
+    },
+    {
+     "y": "Tối đa 15 Read Replica (MySQL, MariaDB, PostgreSQL)",
+     "nguon": "03-database-services.md > Read Replicas"
+    }
+   ],
+   "id": "rds",
+   "loai": "dich_vu"
+  },
+  {
+   "ten": "Aurora",
+   "ten_aws": "Amazon Aurora",
+   "muc": "cot-loi",
+   "cong_dung": "Database quan hệ có kho dữ liệu phân tán",
+   "can_nho": [
+    {
+     "y": "Chuyển máy dưới 30 giây",
+     "nguon": "03-database-services.md > Aurora Replicas"
+    },
+    {
+     "y": "Global Database: trễ dưới 1 giây, RTO dưới 1 phút",
+     "nguon": "03-database-services.md > Aurora Global Database"
+    }
+   ],
+   "id": "aurora",
+   "loai": "dich_vu"
+  },
+  {
+   "ten": "DynamoDB",
+   "ten_aws": "Amazon DynamoDB",
+   "muc": "cot-loi",
+   "cong_dung": "Database NoSQL dạng key-value",
+   "can_nho": [
+    {
+     "y": "PITR giữ 35 ngày gần nhất",
+     "nguon": "03-database-services.md > Point-in-Time Recovery"
+    }
+   ],
+   "id": "dynamodb",
+   "loai": "dich_vu"
+  },
+  {
+   "ten": "ElastiCache",
+   "ten_aws": "Amazon ElastiCache",
+   "muc": "cot-loi",
+   "cong_dung": "Kho dữ liệu trong bộ nhớ",
+   "id": "elasticache",
+   "loai": "dich_vu"
+  },
+  {
+   "ten": "S3",
+   "ten_aws": "Amazon S3",
+   "muc": "cot-loi",
+   "cong_dung": "Kho object gọi qua HTTP",
+   "can_nho": [
+    {
+     "y": "Độ bền 11 số 9",
+     "nguon": "02-storage-services.md > Storage Classes Comparison"
+    },
+    {
+     "y": "Replication cần bật versioning ở cả hai bucket",
+     "nguon": "02-storage-services.md > Replication Requirements"
+    },
+    {
+     "y": "Replication Time Control cam kết 15 phút",
+     "nguon": "02-storage-services.md > Replication Features"
+    }
+   ],
+   "id": "s3",
+   "loai": "dich_vu"
+  },
+  {
+   "ten": "EBS",
+   "ten_aws": "Amazon EBS",
+   "muc": "cot-loi",
+   "cong_dung": "Ổ đĩa cho EC2",
+   "id": "ebs",
+   "loai": "dich_vu"
+  },
+  {
+   "ten": "EFS",
+   "ten_aws": "Amazon EFS",
+   "muc": "cot-loi",
+   "cong_dung": "Hệ thống file dùng chung cho Linux",
+   "id": "efs",
+   "loai": "dich_vu"
+  },
+  {
+   "ten": "AWS Backup",
+   "ten_aws": "AWS Backup",
+   "muc": "cot-loi",
+   "cong_dung": "Đặt lịch và quản lý sao lưu tập trung",
+   "id": "backup",
+   "loai": "dich_vu"
+  },
+  {
+   "ten": "Route 53",
+   "ten_aws": "Amazon Route 53",
+   "muc": "cot-loi",
+   "cong_dung": "DNS có kiểm tra sức khỏe",
+   "can_nho": [
+    {
+     "y": "Health check mỗi 30 giây, bản nhanh 10 giây",
+     "nguon": "04-networking-services.md > Route 53 Health Checks"
+    }
+   ],
+   "id": "route53",
+   "loai": "dich_vu"
+  },
+  {
+   "ten": "Direct Connect",
+   "ten_aws": "AWS Direct Connect",
+   "muc": "cot-loi",
+   "cong_dung": "Đường truyền riêng tới AWS",
+   "id": "dx",
+   "loai": "dich_vu"
+  },
+  {
+   "ten": "Site-to-Site VPN",
+   "ten_aws": "AWS Site-to-Site VPN",
+   "muc": "cot-loi",
+   "cong_dung": "Đường hầm mã hóa qua Internet",
+   "can_nho": [
+    {
+     "y": "Tối đa 1,25 Gbps mỗi tunnel (loại thường)",
+     "nguon": "04-networking-services.md > Site-to-Site VPN"
+    }
+   ],
+   "id": "vpn",
+   "loai": "dich_vu"
+  }
+ ],
+ "canh": [
+  {
+   "tu": "hong-hoc",
+   "quan_he": "sinh_ra",
+   "den": "may-chet"
+  },
+  {
+   "tu": "hong-hoc",
+   "quan_he": "sinh_ra",
+   "den": "chung-phan-cung"
+  },
+  {
+   "tu": "hong-hoc",
+   "quan_he": "sinh_ra",
+   "den": "az-sap"
+  },
+  {
+   "tu": "hong-hoc",
+   "quan_he": "sinh_ra",
+   "den": "dia-hong"
+  },
+  {
+   "tu": "hong-hoc",
+   "quan_he": "sinh_ra",
+   "den": "region-sap"
+  },
+  {
+   "tu": "hong-hoc",
+   "quan_he": "sinh_ra",
+   "den": "duong-noi-dut"
+  },
+  {
+   "tu": "may-chet",
+   "quan_he": "giai_bang",
+   "den": "nhieu-may-sau-lb"
+  },
+  {
+   "tu": "mat-phien",
+   "quan_he": "giai_bang",
+   "den": "phien-ra-ngoai"
+  },
+  {
+   "tu": "mat-phien",
+   "quan_he": "giai_bang",
+   "den": "giu-nguoi-dung-mot-may"
+  },
+  {
+   "tu": "chung-phan-cung",
+   "quan_he": "giai_bang",
+   "den": "tach-phan-cung"
+  },
+  {
+   "tu": "az-sap",
+   "quan_he": "giai_bang",
+   "den": "trai-nhieu-az"
+  },
+  {
+   "tu": "db-mot-may",
+   "quan_he": "giai_bang",
+   "den": "ban-sao-dong-bo"
+  },
+  {
+   "tu": "db-mot-may",
+   "quan_he": "giai_bang",
+   "den": "kho-chung-nhieu-ban"
+  },
+  {
+   "tu": "db-qua-tai-doc",
+   "quan_he": "giai_bang",
+   "den": "ban-sao-bat-dong-bo"
+  },
+  {
+   "tu": "dia-hong",
+   "quan_he": "giai_bang",
+   "den": "o-trong-may"
+  },
+  {
+   "tu": "dia-hong",
+   "quan_he": "giai_bang",
+   "den": "o-trong-mot-az"
+  },
+  {
+   "tu": "dia-hong",
+   "quan_he": "giai_bang",
+   "den": "chep-nhieu-az"
+  },
+  {
+   "tu": "ket-trong-az",
+   "quan_he": "giai_bang",
+   "den": "chup-o-dia"
+  },
+  {
+   "tu": "xoa-nham",
+   "quan_he": "giai_bang",
+   "den": "quay-ve-qua-khu"
+  },
+  {
+   "tu": "region-sap",
+   "quan_he": "giai_bang",
+   "den": "dr-sao-luu"
+  },
+  {
+   "tu": "region-sap",
+   "quan_he": "giai_bang",
+   "den": "dr-moi-lua"
+  },
+  {
+   "tu": "region-sap",
+   "quan_he": "giai_bang",
+   "den": "dr-ban-thu-nho"
+  },
+  {
+   "tu": "region-sap",
+   "quan_he": "giai_bang",
+   "den": "dr-cung-chay"
+  },
+  {
+   "tu": "du-lieu-sang-region",
+   "quan_he": "giai_bang",
+   "den": "chep-lien-region"
+  },
+  {
+   "tu": "dan-nguoi-dung",
+   "quan_he": "giai_bang",
+   "den": "doi-huong-dns"
+  },
+  {
+   "tu": "duong-noi-dut",
+   "quan_he": "giai_bang",
+   "den": "duong-du-phong"
+  },
+  {
+   "tu": "nhieu-may-sau-lb",
+   "quan_he": "gay_ra",
+   "den": "mat-phien"
+  },
+  {
+   "tu": "nhieu-may-sau-lb",
+   "quan_he": "gay_ra",
+   "den": "db-mot-may"
+  },
+  {
+   "tu": "nhieu-may-sau-lb",
+   "quan_he": "hien_thuc_boi",
+   "den": "elb",
+   "chu": "Cửa vào và kiểm tra sức khỏe"
+  },
+  {
+   "tu": "nhieu-may-sau-lb",
+   "quan_he": "hien_thuc_boi",
+   "den": "asg",
+   "chu": "Thay máy hỏng"
+  },
+  {
+   "tu": "nhieu-may-sau-lb",
+   "quan_he": "hien_thuc_boi",
+   "den": "ec2",
+   "chu": "Máy chạy web"
+  },
+  {
+   "tu": "phien-ra-ngoai",
+   "quan_he": "khac_voi",
+   "den": "giu-nguoi-dung-mot-may",
+   "chu": "Bên kia vẫn mất phiên khi máy chết"
+  },
+  {
+   "tu": "phien-ra-ngoai",
+   "quan_he": "hien_thuc_boi",
+   "den": "elasticache",
+   "chu": "Kho phiên trong bộ nhớ"
+  },
+  {
+   "tu": "phien-ra-ngoai",
+   "quan_he": "hien_thuc_boi",
+   "den": "dynamodb",
+   "chu": "Kho phiên dạng key-value"
+  },
+  {
+   "tu": "giu-nguoi-dung-mot-may",
+   "quan_he": "hien_thuc_boi",
+   "den": "elb",
+   "chu": "Sticky session"
+  },
+  {
+   "tu": "tach-phan-cung",
+   "quan_he": "hien_thuc_boi",
+   "den": "ec2",
+   "chu": "Spread placement group"
+  },
+  {
+   "tu": "trai-nhieu-az",
+   "quan_he": "gay_ra",
+   "den": "db-mot-may"
+  },
+  {
+   "tu": "trai-nhieu-az",
+   "quan_he": "hien_thuc_boi",
+   "den": "asg",
+   "chu": "Trải máy ra nhiều AZ"
+  },
+  {
+   "tu": "trai-nhieu-az",
+   "quan_he": "hien_thuc_boi",
+   "den": "elb",
+   "chu": "Chia tải giữa các AZ"
+  },
+  {
+   "tu": "trai-nhieu-az",
+   "quan_he": "hien_thuc_boi",
+   "den": "vpc",
+   "chu": "Mỗi AZ một subnet và một NAT Gateway"
+  },
+  {
+   "tu": "ban-sao-dong-bo",
+   "quan_he": "gay_ra",
+   "den": "db-qua-tai-doc"
+  },
+  {
+   "tu": "ban-sao-dong-bo",
+   "quan_he": "gay_ra",
+   "den": "xoa-nham"
+  },
+  {
+   "tu": "ban-sao-dong-bo",
+   "quan_he": "khac_voi",
+   "den": "ban-sao-bat-dong-bo",
+   "chu": "Bên kia đọc được nhưng đến trễ và phải tự promote"
+  },
+  {
+   "tu": "ban-sao-dong-bo",
+   "quan_he": "hien_thuc_boi",
+   "den": "rds",
+   "chu": "Multi-AZ"
+  },
+  {
+   "tu": "kho-chung-nhieu-ban",
+   "quan_he": "khac_voi",
+   "den": "ban-sao-dong-bo",
+   "chu": "Bên kia mỗi máy giữ một kho riêng"
+  },
+  {
+   "tu": "kho-chung-nhieu-ban",
+   "quan_he": "hien_thuc_boi",
+   "den": "aurora",
+   "chu": "Kho chung và Aurora Replica"
+  },
+  {
+   "tu": "ban-sao-bat-dong-bo",
+   "quan_he": "gay_ra",
+   "den": "doc-du-lieu-cu"
+  },
+  {
+   "tu": "ban-sao-bat-dong-bo",
+   "quan_he": "hien_thuc_boi",
+   "den": "rds",
+   "chu": "Read Replica"
+  },
+  {
+   "tu": "o-trong-may",
+   "quan_he": "khac_voi",
+   "den": "o-trong-mot-az",
+   "chu": "Bên kia máy hỏng thì ổ vẫn còn"
+  },
+  {
+   "tu": "o-trong-may",
+   "quan_he": "hien_thuc_boi",
+   "den": "ec2",
+   "chu": "Instance Store"
+  },
+  {
+   "tu": "o-trong-mot-az",
+   "quan_he": "gay_ra",
+   "den": "ket-trong-az"
+  },
+  {
+   "tu": "o-trong-mot-az",
+   "quan_he": "khac_voi",
+   "den": "chep-nhieu-az",
+   "chu": "Bên kia mất cả AZ vẫn đọc được"
+  },
+  {
+   "tu": "o-trong-mot-az",
+   "quan_he": "hien_thuc_boi",
+   "den": "ebs",
+   "chu": "Ổ đĩa của máy"
+  },
+  {
+   "tu": "chep-nhieu-az",
+   "quan_he": "gay_ra",
+   "den": "xoa-nham"
+  },
+  {
+   "tu": "chep-nhieu-az",
+   "quan_he": "hien_thuc_boi",
+   "den": "s3",
+   "chu": "Object"
+  },
+  {
+   "tu": "chep-nhieu-az",
+   "quan_he": "hien_thuc_boi",
+   "den": "efs",
+   "chu": "File dùng chung"
+  },
+  {
+   "tu": "chup-o-dia",
+   "quan_he": "hien_thuc_boi",
+   "den": "ebs",
+   "chu": "Snapshot"
+  },
+  {
+   "tu": "quay-ve-qua-khu",
+   "quan_he": "khac_voi",
+   "den": "ban-sao-dong-bo",
+   "chu": "Bên kia chống máy hỏng nhưng không chống thao tác sai"
+  },
+  {
+   "tu": "quay-ve-qua-khu",
+   "quan_he": "hien_thuc_boi",
+   "den": "s3",
+   "chu": "Versioning"
+  },
+  {
+   "tu": "quay-ve-qua-khu",
+   "quan_he": "hien_thuc_boi",
+   "den": "rds",
+   "chu": "Backup tự động và PITR"
+  },
+  {
+   "tu": "quay-ve-qua-khu",
+   "quan_he": "hien_thuc_boi",
+   "den": "dynamodb",
+   "chu": "PITR"
+  },
+  {
+   "tu": "quay-ve-qua-khu",
+   "quan_he": "hien_thuc_boi",
+   "den": "ebs",
+   "chu": "Snapshot"
+  },
+  {
+   "tu": "quay-ve-qua-khu",
+   "quan_he": "hien_thuc_boi",
+   "den": "backup",
+   "chu": "Quản lý sao lưu tập trung"
+  },
+  {
+   "tu": "dr-sao-luu",
+   "quan_he": "hien_thuc_boi",
+   "den": "s3",
+   "chu": "Nơi chứa bản sao lưu"
+  },
+  {
+   "tu": "dr-sao-luu",
+   "quan_he": "hien_thuc_boi",
+   "den": "backup",
+   "chu": "Đặt lịch sao lưu"
+  },
+  {
+   "tu": "dr-moi-lua",
+   "quan_he": "gay_ra",
+   "den": "du-lieu-sang-region"
+  },
+  {
+   "tu": "dr-moi-lua",
+   "quan_he": "gay_ra",
+   "den": "dan-nguoi-dung"
+  },
+  {
+   "tu": "dr-moi-lua",
+   "quan_he": "khac_voi",
+   "den": "dr-ban-thu-nho",
+   "chu": "Bên kia tầng ứng dụng đang chạy sẵn"
+  },
+  {
+   "tu": "dr-moi-lua",
+   "quan_he": "hien_thuc_boi",
+   "den": "rds",
+   "chu": "Read Replica ở Region khác"
+  },
+  {
+   "tu": "dr-moi-lua",
+   "quan_he": "hien_thuc_boi",
+   "den": "asg",
+   "chu": "Bật máy khi cần"
+  },
+  {
+   "tu": "dr-ban-thu-nho",
+   "quan_he": "gay_ra",
+   "den": "du-lieu-sang-region"
+  },
+  {
+   "tu": "dr-ban-thu-nho",
+   "quan_he": "gay_ra",
+   "den": "dan-nguoi-dung"
+  },
+  {
+   "tu": "dr-ban-thu-nho",
+   "quan_he": "hien_thuc_boi",
+   "den": "asg",
+   "chu": "Phóng to khi cần"
+  },
+  {
+   "tu": "dr-ban-thu-nho",
+   "quan_he": "hien_thuc_boi",
+   "den": "aurora",
+   "chu": "Global Database"
+  },
+  {
+   "tu": "dr-cung-chay",
+   "quan_he": "gay_ra",
+   "den": "du-lieu-sang-region"
+  },
+  {
+   "tu": "dr-cung-chay",
+   "quan_he": "gay_ra",
+   "den": "dan-nguoi-dung"
+  },
+  {
+   "tu": "dr-cung-chay",
+   "quan_he": "hien_thuc_boi",
+   "den": "dynamodb",
+   "chu": "Global Tables"
+  },
+  {
+   "tu": "dr-cung-chay",
+   "quan_he": "hien_thuc_boi",
+   "den": "route53",
+   "chu": "Chia người dùng giữa các Region"
+  },
+  {
+   "tu": "chep-lien-region",
+   "quan_he": "gay_ra",
+   "den": "doc-du-lieu-cu"
+  },
+  {
+   "tu": "chep-lien-region",
+   "quan_he": "gay_ra",
+   "den": "xoa-nham"
+  },
+  {
+   "tu": "chep-lien-region",
+   "quan_he": "hien_thuc_boi",
+   "den": "s3",
+   "chu": "Cross-Region Replication"
+  },
+  {
+   "tu": "chep-lien-region",
+   "quan_he": "hien_thuc_boi",
+   "den": "aurora",
+   "chu": "Global Database"
+  },
+  {
+   "tu": "chep-lien-region",
+   "quan_he": "hien_thuc_boi",
+   "den": "dynamodb",
+   "chu": "Global Tables"
+  },
+  {
+   "tu": "chep-lien-region",
+   "quan_he": "hien_thuc_boi",
+   "den": "rds",
+   "chu": "Read Replica khác Region"
+  },
+  {
+   "tu": "doi-huong-dns",
+   "quan_he": "hien_thuc_boi",
+   "den": "route53",
+   "chu": "Failover routing và health check"
+  },
+  {
+   "tu": "duong-du-phong",
+   "quan_he": "hien_thuc_boi",
+   "den": "dx",
+   "chu": "Đường chính"
+  },
+  {
+   "tu": "duong-du-phong",
+   "quan_he": "hien_thuc_boi",
+   "den": "vpn",
+   "chu": "Đường dự phòng"
+  }
+ ],
+ "cau_chuyen": [
+  {
+   "id": "website-lon-dan",
+   "ten": "Một website lớn dần",
+   "buoc": [
+    {
+     "van_de": "may-chet",
+     "co_che": "nhieu-may-sau-lb",
+     "sau_do": "Hai máy EC2 sau load balancer"
+    },
+    {
+     "van_de": "mat-phien",
+     "co_che": "phien-ra-ngoai",
+     "sau_do": "Phiên đăng nhập nằm ở ElastiCache"
+    },
+    {
+     "van_de": "az-sap",
+     "co_che": "trai-nhieu-az",
+     "sau_do": "Máy nằm ở hai AZ"
+    },
+    {
+     "van_de": "db-mot-may",
+     "co_che": "ban-sao-dong-bo",
+     "sau_do": "Database có standby ở AZ thứ hai"
+    },
+    {
+     "van_de": "db-qua-tai-doc",
+     "co_che": "ban-sao-bat-dong-bo",
+     "sau_do": "Trang báo cáo đọc từ Read Replica"
+    },
+    {
+     "van_de": "xoa-nham",
+     "co_che": "quay-ve-qua-khu",
+     "sau_do": "Có PITR và versioning"
+    },
+    {
+     "van_de": "region-sap",
+     "co_che": "dr-moi-lua",
+     "sau_do": "Region thứ hai giữ sẵn dữ liệu"
+    },
+    {
+     "van_de": "dan-nguoi-dung",
+     "co_che": "doi-huong-dns",
+     "sau_do": "Route 53 tự đổi hướng khi có sự cố"
+    }
+   ]
+  }
+ ]
+}

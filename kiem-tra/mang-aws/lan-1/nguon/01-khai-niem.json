@@ -1,0 +1,1306 @@
+{
+ "title": "Khái niệm: Mạng AWS",
+ "questions": [
+  {
+   "tp": "Subnet, route table, Internet Gateway",
+   "loai": "la-gi",
+   "q": "Mô tả nào đúng về subnet?",
+   "o": [
+    "Một dải địa chỉ IP trong VPC, nằm trọn trong một Availability Zone",
+    "Một dải địa chỉ IP trong VPC, trải đều trên mọi Availability Zone",
+    "Một nhóm luật tường lửa áp dụng chung cho nhiều EC2 trong VPC",
+    "Một mạng riêng độc lập, tự tách biệt với các subnet khác trong VPC"
+   ],
+   "e": "Subnet là một phần dải địa chỉ của VPC và chỉ thuộc một AZ. VPC mới là thứ trải trên cả Region. Các subnet cùng VPC định tuyến được tới nhau nhờ tuyến local.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+  },
+  {
+   "tp": "Subnet, route table, Internet Gateway",
+   "loai": "la-gi",
+   "q": "Internet Gateway là gì?",
+   "o": [
+    "Thành phần gắn vào VPC để lưu lượng đi lại giữa VPC và Internet",
+    "Tường lửa lọc các gói tin độc hại từ Internet trước khi vào VPC",
+    "Máy chủ trung gian giữ bản sao nội dung web để trả nhanh hơn",
+    "Đường truyền riêng nối trung tâm dữ liệu của công ty vào VPC"
+   ],
+   "e": "Internet Gateway là cửa nối VPC với Internet, không lọc gói tin và không cache. Việc lọc là của Security Group và NACL.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+  },
+  {
+   "tp": "Subnet, route table, Internet Gateway",
+   "loai": "nhu-the-nao",
+   "q": "EC2 có public IPv4 gửi gói tin ra Internet. Internet Gateway làm gì với địa chỉ của gói tin đó?",
+   "o": [
+    "Đổi IP riêng của máy thành public IP gắn với chính máy đó",
+    "Giữ nguyên địa chỉ, vì hệ điều hành đã dùng public IP sẵn",
+    "Đổi IP riêng của máy thành một IP dùng chung của Internet Gateway",
+    "Bọc gói tin trong đường hầm mã hóa rồi gửi tới máy đích"
+   ],
+   "e": "Internet Gateway thực hiện NAT một-một. Hệ điều hành trong EC2 chỉ biết IP riêng. Dùng chung một IP cho nhiều máy là cách làm của NAT Gateway.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+  },
+  {
+   "tp": "Subnet, route table, Internet Gateway",
+   "loai": "nhu-the-nao",
+   "q": "Một subnet không được gắn rõ với route table nào. Lưu lượng của nó được định tuyến ra sao?",
+   "o": [
+    "Theo main route table của VPC",
+    "Theo route table của subnet tạo trước nó",
+    "Bị chặn hết cho đến khi gắn route table",
+    "Theo route table của Internet Gateway"
+   ],
+   "e": "Main route table áp dụng cho mọi subnet không gắn rõ với bảng khác. Vì vậy thêm tuyến ra Internet vào main route table có thể vô tình biến nhiều subnet thành public.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/RouteTables.html"
+  },
+  {
+   "tp": "Subnet, route table, Internet Gateway",
+   "loai": "khi-nao",
+   "q": "Thành phần nào nên đặt trong public subnet?",
+   "o": [
+    "Load balancer nhận truy cập trực tiếp từ người dùng Internet",
+    "Cơ sở dữ liệu chỉ phục vụ các máy ứng dụng trong cùng VPC",
+    "Máy xử lý hàng đợi, chỉ gọi ra ngoài để tải bản cập nhật",
+    "Máy ứng dụng chỉ nhận lưu lượng do load balancer chuyển tới"
+   ],
+   "e": "Chỉ thứ cần Internet kết nối thẳng tới mới cần public subnet. Máy chỉ cần gọi ra ngoài thì ở private subnet và đi qua NAT Gateway.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+  },
+  {
+   "tp": "Subnet, route table, Internet Gateway",
+   "loai": "khi-nao",
+   "q": "Khi nào bạn cần tạo thêm một route table riêng thay vì dùng chung một bảng?",
+   "o": [
+    "Khi có nhóm subnet cần đường đi khác với các subnet còn lại",
+    "Khi các subnet cần những luật mở cổng khác nhau cho từng máy",
+    "Khi số EC2 trong một subnet vượt quá số tuyến của bảng hiện có",
+    "Khi muốn hai subnet trong cùng một VPC liên lạc được với nhau"
+   ],
+   "e": "Route table quyết định đường đi, nên tách bảng khi đường đi khác nhau, ví dụ public và private. Các subnet cùng VPC vốn đã liên lạc được nhờ tuyến local, còn mở cổng là việc của Security Group.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/RouteTables.html"
+  },
+  {
+   "tp": "Subnet, route table, Internet Gateway",
+   "loai": "vi-sao",
+   "q": "Vì sao nên đặt cơ sở dữ liệu trong private subnet, dù Security Group đã chặn truy cập từ ngoài?",
+   "o": [
+    "Vì không có đường đi thẳng từ Internet, kể cả khi luật bị mở nhầm",
+    "Vì private subnet tự mã hóa toàn bộ dữ liệu lưu trên ổ đĩa của máy",
+    "Vì Security Group không có tác dụng với máy nằm trong public subnet",
+    "Vì máy trong private subnet có băng thông nội bộ cao hơn hẳn"
+   ],
+   "e": "Đây là phòng thủ nhiều lớp: lớp định tuyến vẫn bảo vệ khi lớp luật bị cấu hình sai. Private subnet không tự mã hóa và không nhanh hơn.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+  },
+  {
+   "tp": "Subnet, route table, Internet Gateway",
+   "loai": "vi-sao",
+   "q": "Vì sao VPC cần Internet Gateway, trong khi EC2 đã có public IPv4?",
+   "o": [
+    "Vì public IP chỉ là địa chỉ, còn phải có cửa ra và tuyến dẫn tới cửa đó",
+    "Vì public IP chỉ dùng để các máy trong cùng Region gọi lẫn nhau",
+    "Vì public IP chỉ có hiệu lực sau khi được Route 53 gắn tên miền",
+    "Vì public IP chỉ nhận kết nối vào, không dùng để gọi ra ngoài được"
+   ],
+   "e": "Cần đủ cả địa chỉ và đường đi. Máy có public IP nhưng nằm trong subnet không có tuyến tới Internet Gateway vẫn không liên lạc được với Internet qua đó.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+  },
+  {
+   "tp": "Subnet, route table, Internet Gateway",
+   "loai": "o-dau",
+   "q": "Internet Gateway gắn vào cấp nào trong kiến trúc?",
+   "o": [
+    "Cấp VPC",
+    "Cấp subnet",
+    "Cấp Availability Zone",
+    "Cấp card mạng của EC2"
+   ],
+   "e": "Internet Gateway gắn vào VPC, rồi các route table của subnet trỏ tới nó. Subnet nào không có tuyến đó thì không dùng nó.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html"
+  },
+  {
+   "tp": "Subnet, route table, Internet Gateway",
+   "loai": "o-dau",
+   "q": "Gói tin đi từ EC2 ra Internet. Route table tác động ở điểm nào?",
+   "o": [
+    "Khi gói tin rời subnet, để chọn đích chuyển tiếp như Internet Gateway",
+    "Khi gói tin ra tới Internet, để chọn nhà mạng có đường đi ngắn nhất",
+    "Khi gói tin còn trong hệ điều hành, để chọn cổng nguồn cho kết nối",
+    "Khi gói tin về tới EC2, để quyết định có cho nó vào máy hay không"
+   ],
+   "e": "Route table gắn với subnet và quyết định bước tiếp theo của gói tin theo địa chỉ đích. Cho vào máy hay không là việc của Security Group.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/RouteTables.html"
+  },
+  {
+   "tp": "NAT Gateway",
+   "loai": "la-gi",
+   "q": "Mô tả nào đúng về public NAT Gateway?",
+   "o": [
+    "Dịch vụ dịch địa chỉ, giúp máy trong private subnet gọi ra Internet",
+    "Dịch vụ cân bằng tải, chia kết nối từ Internet vào các máy riêng tư",
+    "Dịch vụ tường lửa, chặn các máy riêng tư gọi tới địa chỉ nguy hiểm",
+    "Dịch vụ phân giải tên, đổi tên miền công cộng thành IP nội bộ"
+   ],
+   "e": "NAT Gateway thay địa chỉ nguồn để máy riêng tư gọi ra ngoài. Nó không phân phối kết nối vào như load balancer.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+  },
+  {
+   "tp": "NAT Gateway",
+   "loai": "la-gi",
+   "q": "Điểm khác nhau cốt lõi giữa NAT Gateway và Internet Gateway là gì?",
+   "o": [
+    "NAT Gateway cho nhiều máy không có public IP đi chung một địa chỉ ra ngoài",
+    "NAT Gateway cho lưu lượng IPv4 đi ra, còn Internet Gateway chỉ cho IPv6",
+    "NAT Gateway cho lưu lượng đi cả hai chiều, Internet Gateway chỉ một chiều",
+    "NAT Gateway thay hẳn Internet Gateway, nên VPC chỉ cần một trong hai loại"
+   ],
+   "e": "Internet Gateway dịch một-một cho máy có public IP và cho cả hai chiều. NAT Gateway gom nhiều máy riêng tư ra chung địa chỉ, và public NAT Gateway vẫn cần Internet Gateway để ra Internet.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+  },
+  {
+   "tp": "NAT Gateway",
+   "loai": "nhu-the-nao",
+   "q": "Một máy trên Internet chủ động mở kết nối tới địa chỉ của NAT Gateway để vào máy riêng tư phía sau. Kết quả là gì?",
+   "o": [
+    "Không vào được, vì kết nối phải do phía trong khởi tạo",
+    "Vào được, nếu Security Group của máy riêng tư có mở cổng đó",
+    "Vào được, nếu route table của private subnet trỏ tới NAT Gateway",
+    "Vào được, nhưng chỉ khi máy riêng tư từng gọi ra Internet trước đó"
+   ],
+   "e": "NAT Gateway chỉ cho phản hồi của kết nối do bên trong mở đi vào. Mở Security Group không thay đổi điều này.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+  },
+  {
+   "tp": "NAT Gateway",
+   "loai": "nhu-the-nao",
+   "q": "Máy chủ trên Internet nhìn thấy địa chỉ nguồn nào khi máy trong private subnet gọi tới qua public NAT Gateway?",
+   "o": [
+    "Elastic IP gắn với NAT Gateway",
+    "IP riêng của máy gửi yêu cầu",
+    "IP riêng của NAT Gateway",
+    "IP chung của Internet Gateway"
+   ],
+   "e": "NAT Gateway đổi nguồn thành IP riêng của nó, sau đó Internet Gateway đổi tiếp thành Elastic IP gắn với NAT Gateway.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+  },
+  {
+   "tp": "NAT Gateway",
+   "loai": "khi-nao",
+   "q": "Nhu cầu nào phù hợp với public NAT Gateway?",
+   "o": [
+    "Máy ứng dụng riêng tư cần tải bản vá từ kho phần mềm trên Internet",
+    "Người dùng Internet cần truy cập vào trang web chạy trên máy riêng tư",
+    "Văn phòng công ty cần kết nối mã hóa vào các máy chủ trong VPC",
+    "Hai VPC có dải địa chỉ không trùng cần gọi nhau bằng IP riêng"
+   ],
+   "e": "NAT Gateway dành cho chiều gọi ra. Chiều vào từ người dùng cần load balancer, văn phòng cần VPN, còn hai VPC dùng Peering.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+  },
+  {
+   "tp": "NAT Gateway",
+   "loai": "khi-nao",
+   "q": "Máy trong private subnet chỉ cần gọi S3 cùng Region, không gọi gì khác ra ngoài. Lựa chọn nào hợp lý nhất?",
+   "o": [
+    "Dùng Gateway Endpoint cho S3, không cần tới NAT Gateway",
+    "Dùng NAT Gateway, vì S3 luôn nằm bên ngoài VPC",
+    "Gắn Elastic IP cho từng máy rồi cho đi qua Internet Gateway",
+    "Dùng VPC Peering để nối VPC này với VPC của S3"
+   ],
+   "e": "Gateway Endpoint đưa lưu lượng tới S3 mà không cần NAT hay Internet Gateway và không tính thêm phí. NAT Gateway chạy được nhưng tốn phí không cần thiết. S3 không có VPC để peering.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+  },
+  {
+   "tp": "NAT Gateway",
+   "loai": "vi-sao",
+   "q": "Vì sao dùng NAT Gateway thay vì gắn public IP cho từng máy ứng dụng?",
+   "o": [
+    "Để các máy gọi ra ngoài được mà Internet không chủ động kết nối vào được",
+    "Để các máy có đường truyền ra ngoài nhanh hơn so với dùng public IP",
+    "Để các máy không phải khai báo Security Group cho lưu lượng đi ra",
+    "Để các máy nhận được yêu cầu từ Internet mà không cần load balancer"
+   ],
+   "e": "Lợi ích chính là giảm bề mặt tấn công: chỉ còn chiều đi ra. NAT Gateway không thay Security Group và không nhận yêu cầu từ ngoài vào.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+  },
+  {
+   "tp": "NAT Gateway",
+   "loai": "vi-sao",
+   "q": "Với NAT Gateway loại zonal, vì sao nên tạo một cái ở mỗi Availability Zone đang dùng?",
+   "o": [
+    "Để một AZ hỏng không làm các AZ khác mất đường ra Internet",
+    "Để các máy ở những AZ khác nhau liên lạc được với nhau",
+    "Để mỗi AZ có một Internet Gateway riêng đi kèm với nó",
+    "Để lưu lượng từ Internet vào được chia đều giữa các AZ"
+   ],
+   "e": "NAT Gateway loại zonal nằm trong một AZ. Dùng chung một cái thì AZ đó hỏng là mọi nơi mất đường ra. Loại regional mới hơn tự mở rộng qua nhiều AZ.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html"
+  },
+  {
+   "tp": "NAT Gateway",
+   "loai": "o-dau",
+   "q": "Public NAT Gateway loại zonal phải đặt ở đâu?",
+   "o": [
+    "Trong public subnet, có tuyến ra Internet Gateway",
+    "Trong chính private subnet của các máy cần gọi ra",
+    "Ngoài VPC, ở điểm biên gần người dùng nhất",
+    "Giữa Internet Gateway và mạng Internet công cộng"
+   ],
+   "e": "NAT Gateway cần tự ra được Internet nên nằm ở public subnet. Đặt trong private subnet là lỗi hay gặp, vì khi đó chính nó cũng không có đường ra.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+  },
+  {
+   "tp": "NAT Gateway",
+   "loai": "o-dau",
+   "q": "Để máy riêng tư dùng NAT Gateway, tuyến 0.0.0.0/0 trỏ tới NAT Gateway phải nằm trong route table nào?",
+   "o": [
+    "Route table của private subnet chứa máy đó",
+    "Route table của public subnet chứa NAT Gateway",
+    "Route table gắn với Internet Gateway của VPC",
+    "Route table của subnet chứa load balancer"
+   ],
+   "e": "Tuyến phải nằm ở nơi gói tin xuất phát. Route table của subnet chứa NAT Gateway thì trỏ tới Internet Gateway.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html"
+  },
+  {
+   "tp": "Security Group, NACL",
+   "loai": "la-gi",
+   "q": "Security Group là gì?",
+   "o": [
+    "Tường lửa ảo gắn với tài nguyên, chỉ gồm các luật cho phép",
+    "Tường lửa ảo gắn với subnet, gồm cả luật cho phép và luật chặn",
+    "Nhóm người dùng IAM có quyền quản trị các tài nguyên mạng",
+    "Bộ lọc nội dung HTTP, chặn các mẫu tấn công như SQL injection"
+   ],
+   "e": "Security Group gắn với tài nguyên (qua card mạng) và chỉ có luật cho phép. Tường lửa ở subnet có luật chặn là NACL, còn lọc nội dung HTTP là AWS WAF.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+  },
+  {
+   "tp": "Security Group, NACL",
+   "loai": "la-gi",
+   "q": "Khi nói NACL là \"stateless\", điều đó có nghĩa là gì?",
+   "o": [
+    "Nó không nhớ lưu lượng trước đó, nên xét riêng từng chiều",
+    "Nó không lưu cấu hình, nên phải tạo lại sau mỗi lần sửa luật",
+    "Nó không ghi log, nên không xem lại được gói tin đã bị chặn",
+    "Nó không phân biệt thứ tự, nên xét mọi luật cùng một lúc"
+   ],
+   "e": "Stateless nói về việc không theo dõi lưu lượng đã qua. NACL có thứ tự luật rõ ràng, xét từ số nhỏ.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+  },
+  {
+   "tp": "Security Group, NACL",
+   "loai": "nhu-the-nao",
+   "q": "Security Group cho phép inbound cổng 443, nhưng đã xóa hết luật outbound. Phản hồi cho người dùng gọi vào cổng 443 sẽ ra sao?",
+   "o": [
+    "Vẫn được gửi đi, vì đó là phản hồi của kết nối đã cho phép",
+    "Bị chặn, vì không có luật outbound nào cho phép gói tin đi ra",
+    "Chỉ được gửi đi nếu outbound có mở dải cổng tạm của client",
+    "Chỉ được gửi đi nếu NACL của subnet cho phép inbound cổng 443"
+   ],
+   "e": "Security Group là stateful nên phản hồi của lưu lượng đã được phép tự đi ra, bất kể luật outbound. Mở dải cổng tạm là yêu cầu của NACL. (Câu hỏi chỉ xét tác động của Security Group.)",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+  },
+  {
+   "tp": "Security Group, NACL",
+   "loai": "nhu-the-nao",
+   "q": "NACL có luật 100 cho phép mọi lưu lượng và luật 200 chặn IP 203.0.113.5. Gói tin inbound từ IP này sẽ ra sao?",
+   "o": [
+    "Được qua, vì khớp luật 100 trước nên không xét luật 200",
+    "Bị chặn, vì luật chặn luôn được ưu tiên hơn luật cho phép",
+    "Bị chặn, vì luật có số lớn hơn được xét trước luật số nhỏ",
+    "Được qua, vì NACL chỉ có tác dụng với lưu lượng outbound"
+   ],
+   "e": "NACL xét từ số nhỏ và dừng ở luật khớp đầu tiên. Muốn chặn thì luật chặn phải có số nhỏ hơn luật cho phép.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+  },
+  {
+   "tp": "Security Group, NACL",
+   "loai": "khi-nao",
+   "q": "Cần chặn một địa chỉ IP cụ thể đang quét cổng các máy trong subnet. Giữa Security Group và NACL, dùng cái nào?",
+   "o": [
+    "NACL, vì nó có luật chặn",
+    "Security Group, vì nó có luật chặn",
+    "NACL, vì nó nhớ được kết nối",
+    "Security Group, vì nó phủ cả subnet"
+   ],
+   "e": "Security Group chỉ có luật cho phép nên không thể loại riêng một IP khi cổng đang mở cho mọi người. NACL có luật chặn, nhưng không nhớ kết nối.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+  },
+  {
+   "tp": "Security Group, NACL",
+   "loai": "khi-nao",
+   "q": "Nhóm máy ứng dụng tự co giãn, IP thay đổi liên tục. Muốn cơ sở dữ liệu chỉ nhận kết nối từ nhóm máy này thì làm thế nào?",
+   "o": [
+    "Cho phép nguồn là Security Group của nhóm máy ứng dụng",
+    "Cho phép nguồn là danh sách IP hiện tại của từng máy ứng dụng",
+    "Cho phép nguồn là mọi địa chỉ, rồi dựa vào mật khẩu của database",
+    "Cho phép nguồn là Internet Gateway mà nhóm máy ứng dụng dùng"
+   ],
+   "e": "Luật tham chiếu Security Group đi theo vai trò của máy nên không phụ thuộc IP. Danh sách IP sẽ lỗi thời ngay khi nhóm co giãn.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+  },
+  {
+   "tp": "Security Group, NACL",
+   "loai": "vi-sao",
+   "q": "Đã có Security Group, vì sao vẫn có thể cần thêm NACL?",
+   "o": [
+    "Để có lớp chặn ở mức subnet, phòng khi máy bị gắn sai Security Group",
+    "Để lưu lượng giữa các máy trong cùng một subnet được mã hóa tự động",
+    "Để phản hồi được tự động cho qua, vì Security Group không làm việc này",
+    "Để máy nhận được public IP, vì Security Group chỉ cấp IP riêng"
+   ],
+   "e": "NACL là lớp phòng thủ bổ sung phủ cả subnet. Việc tự cho phản hồi đi qua lại chính là đặc điểm của Security Group.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+  },
+  {
+   "tp": "Security Group, NACL",
+   "loai": "vi-sao",
+   "q": "Vì sao khi tự viết NACL cho web server, người ta hay phải mở dải cổng tạm ở chiều outbound?",
+   "o": [
+    "Vì phản hồi đi tới cổng tạm của client và không được tự cho qua",
+    "Vì web server đổi sang cổng tạm sau khi nhận xong yêu cầu đầu tiên",
+    "Vì Security Group chỉ hoạt động khi NACL đã mở dải cổng tạm đó",
+    "Vì client gửi yêu cầu tới cổng tạm của web server, không phải cổng 443"
+   ],
+   "e": "Client dùng cổng tạm làm cổng nguồn, nên gói phản hồi có đích là cổng đó. NACL không nhớ kết nối nên phải mở rõ ràng. Web server vẫn giữ cổng 443.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/custom-network-acl.html"
+  },
+  {
+   "tp": "Security Group, NACL",
+   "loai": "o-dau",
+   "q": "Gói tin từ Internet đi vào EC2. Nó gặp NACL và Security Group theo thứ tự nào?",
+   "o": [
+    "NACL ở ranh giới subnet trước, rồi Security Group của máy",
+    "Security Group của máy trước, rồi NACL ở ranh giới subnet",
+    "Cả hai cùng lúc tại Internet Gateway, trước khi vào subnet",
+    "Chỉ gặp một trong hai, tùy subnet là public hay private"
+   ],
+   "e": "NACL canh ranh giới subnet, Security Group canh ngay tại tài nguyên. Chiều đi vào nên gặp lớp ngoài trước.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html"
+  },
+  {
+   "tp": "Security Group, NACL",
+   "loai": "o-dau",
+   "q": "Hai EC2 nằm trong cùng một subnet gọi nhau. Lớp nào kiểm soát lưu lượng này?",
+   "o": [
+    "Chỉ Security Group, vì gói tin không ra khỏi subnet",
+    "Chỉ NACL, vì hai máy dùng chung một subnet",
+    "Cả hai lớp, vì mọi gói tin trong VPC đều qua NACL",
+    "Không lớp nào, vì lưu lượng nội bộ luôn được cho qua"
+   ],
+   "e": "NACL chỉ xét khi lưu lượng vào hoặc ra khỏi subnet. Security Group nằm ở từng tài nguyên nên vẫn áp dụng.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+  },
+  {
+   "tp": "VPC Endpoint, PrivateLink",
+   "loai": "la-gi",
+   "q": "VPC Endpoint giải quyết việc gì?",
+   "o": [
+    "Truy cập dịch vụ từ VPC mà không cần Internet Gateway hay NAT",
+    "Công bố một địa chỉ công cộng để Internet truy cập được vào VPC",
+    "Nối toàn bộ mạng của hai VPC để mọi máy gọi được lẫn nhau",
+    "Giữ bản sao dữ liệu của S3 ngay trong VPC để đọc nhanh hơn"
+   ],
+   "e": "Endpoint là lối đi riêng từ VPC tới dịch vụ. Nó không mở VPC ra Internet, không nối cả mạng và không cache dữ liệu.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+  },
+  {
+   "tp": "VPC Endpoint, PrivateLink",
+   "loai": "la-gi",
+   "q": "Interface Endpoint thực chất là gì?",
+   "o": [
+    "Card mạng có IP riêng trong subnet, đại diện cho dịch vụ",
+    "Một tuyến trong route table, trỏ tới dải IP của dịch vụ",
+    "Một load balancer công cộng, đứng trước dịch vụ của AWS",
+    "Một bản cài đặt riêng của dịch vụ, chạy trong VPC của bạn"
+   ],
+   "e": "Interface Endpoint tạo card mạng trong subnet. Tuyến trong route table là cách làm của Gateway Endpoint. Dịch vụ vẫn chạy ở phía AWS.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html"
+  },
+  {
+   "tp": "VPC Endpoint, PrivateLink",
+   "loai": "nhu-the-nao",
+   "q": "Bật private DNS cho Interface Endpoint của SQS. Ứng dụng trong VPC gọi tên miền mặc định của SQS thì điều gì xảy ra?",
+   "o": [
+    "Tên miền phân giải ra IP riêng của endpoint, mã nguồn giữ nguyên",
+    "Tên miền phân giải ra IP công cộng, rồi NAT Gateway chuyển hướng",
+    "Tên miền ngừng hoạt động, ứng dụng phải đổi sang tên của endpoint",
+    "Tên miền phân giải ra IP của Internet Gateway trong chính VPC đó"
+   ],
+   "e": "Private DNS khiến tên mặc định trỏ về IP riêng của endpoint trong VPC, nên ứng dụng không cần sửa.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html"
+  },
+  {
+   "tp": "VPC Endpoint, PrivateLink",
+   "loai": "nhu-the-nao",
+   "q": "Sau khi tạo Gateway Endpoint cho S3 và chọn route table, thay đổi nào xuất hiện?",
+   "o": [
+    "Route table có thêm tuyến tới dải IP của S3 đi qua endpoint",
+    "Mỗi subnet có thêm một card mạng mang IP riêng của S3",
+    "Bucket S3 được chuyển vào trong VPC và nhận IP riêng",
+    "Security Group của các máy có thêm luật cho phép tới S3"
+   ],
+   "e": "Gateway Endpoint hoạt động bằng định tuyến: thêm một tuyến có đích là prefix list của dịch vụ. Card mạng là của Interface Endpoint.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+  },
+  {
+   "tp": "VPC Endpoint, PrivateLink",
+   "loai": "khi-nao",
+   "q": "Máy chủ on-premises nối vào VPC qua Direct Connect, cần gọi S3 bằng IP riêng của VPC. Dùng gì?",
+   "o": [
+    "Interface Endpoint cho S3",
+    "Gateway Endpoint cho S3",
+    "NAT Gateway trong VPC",
+    "VPC Peering với S3"
+   ],
+   "e": "Interface Endpoint có IP riêng nên mạng on-premises định tuyến tới được. Gateway Endpoint không cho phép truy cập từ on-premises.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html"
+  },
+  {
+   "tp": "VPC Endpoint, PrivateLink",
+   "loai": "khi-nao",
+   "q": "Công ty bạn bán dịch vụ cho hàng trăm khách, mỗi khách có VPC riêng, nhiều VPC trùng dải IP. Khách chỉ được gọi đúng dịch vụ đó. Cách nào hợp nhất?",
+   "o": [
+    "Công bố dịch vụ qua PrivateLink, khách tạo endpoint",
+    "Tạo VPC Peering từ VPC của bạn tới từng khách",
+    "Gắn VPC của mọi khách vào chung một Transit Gateway",
+    "Tạo Site-to-Site VPN từ VPC của bạn tới từng khách"
+   ],
+   "e": "PrivateLink chỉ mở đúng dịch vụ và khách gọi qua IP trong VPC của chính họ, nên trùng dải IP không thành vấn đề. Peering không cho dải IP trùng nhau và mở cả đường mạng.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html"
+  },
+  {
+   "tp": "VPC Endpoint, PrivateLink",
+   "loai": "vi-sao",
+   "q": "Vì sao dùng endpoint cho S3 khi máy riêng tư vẫn tới được S3 qua NAT Gateway?",
+   "o": [
+    "Để không phụ thuộc đường ra Internet và bớt phí xử lý của NAT",
+    "Để S3 chấp nhận yêu cầu, vì S3 chặn mọi lưu lượng đi từ NAT",
+    "Để dữ liệu được lưu tạm trong VPC, lần đọc sau không cần gọi S3",
+    "Để máy riêng tư không cần quyền IAM khi đọc và ghi vào bucket"
+   ],
+   "e": "Endpoint bỏ được sự phụ thuộc vào NAT và Internet Gateway. S3 vẫn nhận yêu cầu qua NAT, và quyền IAM vẫn cần như cũ.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+  },
+  {
+   "tp": "VPC Endpoint, PrivateLink",
+   "loai": "vi-sao",
+   "q": "Vì sao chọn PrivateLink thay vì VPC Peering khi chỉ cần cho đối tác gọi một API?",
+   "o": [
+    "Vì đối tác chỉ tới được dịch vụ đó, không thấy phần còn lại của VPC",
+    "Vì Peering không cho phép nối hai VPC thuộc hai tài khoản khác nhau",
+    "Vì Peering bắt buộc lưu lượng giữa hai VPC phải đi vòng qua Internet",
+    "Vì PrivateLink cho hai bên gọi tự do tới mọi máy trong VPC của nhau"
+   ],
+   "e": "PrivateLink mở quyền ở mức dịch vụ. Peering hỗ trợ khác tài khoản và dùng IP riêng, nhưng nối ở mức mạng nên rộng hơn mức cần.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html"
+  },
+  {
+   "tp": "VPC Endpoint, PrivateLink",
+   "loai": "o-dau",
+   "q": "Interface Endpoint nằm ở đâu?",
+   "o": [
+    "Trong các subnet bạn chọn, mỗi nơi một card mạng",
+    "Trong route table, dưới dạng một tuyến đặc biệt",
+    "Ở ranh giới VPC, thay chỗ của Internet Gateway",
+    "Ở điểm biên của AWS, gần người dùng cuối nhất"
+   ],
+   "e": "Bạn chọn subnet và AWS tạo card mạng của endpoint ở đó. Dạng tuyến trong route table là Gateway Endpoint.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/privatelink/create-interface-endpoint.html"
+  },
+  {
+   "tp": "VPC Endpoint, PrivateLink",
+   "loai": "o-dau",
+   "q": "Với endpoint service do bạn tự cung cấp qua PrivateLink, thành phần nào đứng trước ứng dụng ở phía nhà cung cấp để nhận yêu cầu?",
+   "o": [
+    "Load balancer",
+    "NAT Gateway",
+    "Internet Gateway",
+    "Transit Gateway"
+   ],
+   "e": "Khi tạo endpoint service, nhà cung cấp phải chỉ định load balancer. Nó nhận yêu cầu từ endpoint của khách rồi chuyển tới ứng dụng.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html"
+  },
+  {
+   "tp": "VPC Peering, Transit Gateway",
+   "loai": "la-gi",
+   "q": "VPC Peering là gì?",
+   "o": [
+    "Kết nối mạng giữa đúng hai VPC, dùng IP riêng để liên lạc",
+    "Bộ định tuyến trung tâm, nối nhiều VPC và mạng on-premises",
+    "Đường hầm mã hóa qua Internet, nối VPC với văn phòng công ty",
+    "Cơ chế gộp hai VPC thành một VPC có chung dải địa chỉ"
+   ],
+   "e": "Peering là liên kết một-một giữa hai VPC. Bộ định tuyến trung tâm là Transit Gateway. Hai VPC vẫn độc lập sau khi peering.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+  },
+  {
+   "tp": "VPC Peering, Transit Gateway",
+   "loai": "la-gi",
+   "q": "Transit Gateway là gì?",
+   "o": [
+    "Bộ định tuyến ảo cấp Region, làm trung tâm nối các VPC và mạng on-premises",
+    "Kết nối riêng một-một giữa hai VPC, không cần thành phần nào ở giữa",
+    "Cổng để máy trong private subnet gọi ra Internet qua một địa chỉ chung",
+    "Điểm biên toàn cầu, nhận lưu lượng người dùng rồi đưa về Region gần nhất"
+   ],
+   "e": "Transit Gateway là trung tâm định tuyến. Ba mô tả còn lại lần lượt là Peering, NAT Gateway và Global Accelerator.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html"
+  },
+  {
+   "tp": "VPC Peering, Transit Gateway",
+   "loai": "nhu-the-nao",
+   "q": "A peering với B, B peering với C. Máy ở A muốn gửi gói tin tới C thì sao?",
+   "o": [
+    "Không tới được, vì peering không chuyển tiếp qua VPC thứ ba",
+    "Tới được, nếu B thêm tuyến tới cả A và C trong route table",
+    "Tới được, nếu Security Group của B cho phép cả A và C",
+    "Tới được, vì các VPC đã peering tạo thành một mạng chung"
+   ],
+   "e": "Peering không có tính bắc cầu, và thêm tuyến ở B cũng không thay đổi được. Cần peering trực tiếp A-C hoặc dùng Transit Gateway.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+  },
+  {
+   "tp": "VPC Peering, Transit Gateway",
+   "loai": "nhu-the-nao",
+   "q": "Hai VPC đều dùng dải 10.0.0.0/16. Tạo VPC Peering giữa chúng thì điều gì xảy ra?",
+   "o": [
+    "Không tạo được, vì dải địa chỉ bị trùng",
+    "Tạo được, AWS tự đổi địa chỉ một bên",
+    "Tạo được, nhưng chỉ dùng được một chiều",
+    "Tạo được, nếu hai VPC khác Region"
+   ],
+   "e": "Peering yêu cầu dải địa chỉ không chồng lấn, bất kể Region. AWS không tự đổi địa chỉ hộ.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+  },
+  {
+   "tp": "VPC Peering, Transit Gateway",
+   "loai": "khi-nao",
+   "q": "Trường hợp nào VPC Peering là lựa chọn hợp lý hơn Transit Gateway?",
+   "o": [
+    "Hai VPC cố định cần trao đổi dữ liệu trực tiếp với nhau",
+    "Bốn mươi VPC cần liên lạc với nhau và còn tiếp tục tăng thêm",
+    "Nhiều VPC cần dùng chung một kết nối VPN về văn phòng",
+    "Nhiều VPC cần đi qua chung một cụm tường lửa kiểm soát"
+   ],
+   "e": "Ít VPC và quan hệ đơn giản thì Peering gọn hơn. Các trường hợp còn lại cần một điểm trung tâm có định tuyến, và Peering không cho dùng ké VPN của VPC khác.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html"
+  },
+  {
+   "tp": "VPC Peering, Transit Gateway",
+   "loai": "khi-nao",
+   "q": "Trường hợp nào phù hợp với Transit Gateway?",
+   "o": [
+    "Nhiều VPC và trung tâm dữ liệu cần nối qua một điểm quản lý chung",
+    "Một VPC cần cho các máy riêng tư gọi ra Internet để tải bản vá",
+    "Một ứng dụng web cần chia yêu cầu HTTP theo đường dẫn tới các nhóm máy",
+    "Một dịch vụ cần mở đúng một API cho khách hàng ở VPC trùng dải IP"
+   ],
+   "e": "Transit Gateway là trung tâm nối VPC và on-premises. Ba nhu cầu còn lại thuộc về NAT Gateway, ALB và PrivateLink.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+  },
+  {
+   "tp": "VPC Peering, Transit Gateway",
+   "loai": "vi-sao",
+   "q": "Vì sao dùng Peering cho số lượng lớn VPC cần nối đầy đủ với nhau lại khó quản lý?",
+   "o": [
+    "Vì mỗi cặp VPC cần một kết nối riêng, nên số kết nối tăng rất nhanh",
+    "Vì mỗi kết nối peering là một điểm nghẽn băng thông cho cả hệ thống",
+    "Vì mỗi kết nối peering buộc hai VPC phải thuộc về cùng một tài khoản",
+    "Vì mỗi VPC chỉ được phép có duy nhất một kết nối peering tại một thời điểm"
+   ],
+   "e": "Không bắc cầu nghĩa là phải nối từng cặp, n VPC cần n(n-1)/2 kết nối. AWS nêu rõ peering không phải điểm nghẽn, hỗ trợ khác tài khoản, và một VPC có thể có nhiều peering.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+  },
+  {
+   "tp": "VPC Peering, Transit Gateway",
+   "loai": "vi-sao",
+   "q": "Vì sao Transit Gateway cho phép VPC A tới được C trong khi chuỗi peering A-B-C thì không?",
+   "o": [
+    "Vì nó là bộ định tuyến, tự tra bảng để chuyển gói tin giữa các kết nối",
+    "Vì nó gộp dải địa chỉ của các VPC thành một dải duy nhất để dùng chung",
+    "Vì nó đưa lưu lượng giữa các VPC ra Internet rồi quay trở lại AWS",
+    "Vì nó tự tạo sẵn một kết nối peering ẩn giữa từng cặp VPC gắn vào"
+   ],
+   "e": "Transit Gateway có route table riêng và chuyển gói tin theo IP đích. Peering chỉ là liên kết giữa hai VPC, không có vai trò định tuyến trung gian.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html"
+  },
+  {
+   "tp": "VPC Peering, Transit Gateway",
+   "loai": "o-dau",
+   "q": "Trong mô hình nhiều VPC, Transit Gateway đứng ở vị trí nào?",
+   "o": [
+    "Ở trung tâm, mỗi VPC nối vào nó như nan hoa vào trục",
+    "Ở bên trong một VPC chính, các VPC khác peering tới VPC đó",
+    "Ở giữa từng cặp VPC, mỗi cặp cần một Transit Gateway riêng",
+    "Ở phía ngoài Internet Gateway, đón lưu lượng của mọi VPC"
+   ],
+   "e": "Đây là mô hình trục và nan hoa. Transit Gateway là tài nguyên cấp Region, không nằm trong VPC nào.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html"
+  },
+  {
+   "tp": "VPC Peering, Transit Gateway",
+   "loai": "o-dau",
+   "q": "VPC đã gắn vào Transit Gateway. Để máy trong một subnet gửi được gói tin tới VPC khác, tuyến trỏ tới Transit Gateway phải có ở đâu?",
+   "o": [
+    "Trong route table của subnet chứa máy đó",
+    "Trong bản ghi DNS của VPC đích",
+    "Trong Security Group của máy đó",
+    "Trong Internet Gateway của VPC nguồn"
+   ],
+   "e": "Gắn kết nối chưa đủ, route table của subnet vẫn phải dẫn lưu lượng tới Transit Gateway. Security Group chỉ cho phép hoặc không, không chọn đường.",
+   "n": "https://docs.aws.amazon.com/vpc/latest/tgw/how-transit-gateways-work.html"
+  },
+  {
+   "tp": "Site-to-Site VPN, Direct Connect",
+   "loai": "la-gi",
+   "q": "AWS Site-to-Site VPN là gì?",
+   "o": [
+    "Kết nối IPsec mã hóa giữa mạng on-premises và AWS",
+    "Đường cáp vật lý riêng giữa mạng on-premises và AWS",
+    "Phần mềm giúp từng nhân viên kết nối laptop vào VPC",
+    "Kết nối riêng giữa hai VPC nằm ở hai Region khác nhau"
+   ],
+   "e": "Site-to-Site VPN nối cả mạng bằng đường hầm IPsec. Đường vật lý riêng là Direct Connect, cho từng người dùng là Client VPN.",
+   "n": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  },
+  {
+   "tp": "Site-to-Site VPN, Direct Connect",
+   "loai": "la-gi",
+   "q": "AWS Direct Connect là gì?",
+   "o": [
+    "Đường cáp vật lý nối mạng của bạn tới AWS, không qua nhà cung cấp Internet",
+    "Đường hầm mã hóa chạy trên Internet, tự chọn điểm biên gần nhất để đi vào",
+    "Dịch vụ tăng tốc, đưa người dùng toàn cầu vào mạng AWS bằng IP cố định",
+    "Kết nối logic giữa hai VPC, dùng hạ tầng mạng có sẵn bên trong AWS"
+   ],
+   "e": "Direct Connect là kết nối vật lý qua cáp quang tại Direct Connect location. Ba mô tả kia gần với VPN, Global Accelerator và Peering.",
+   "n": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+  },
+  {
+   "tp": "Site-to-Site VPN, Direct Connect",
+   "loai": "nhu-the-nao",
+   "q": "Dữ liệu truyền qua Direct Connect có được mã hóa không?",
+   "o": [
+    "Mặc định không, muốn mã hóa phải thêm MACsec hoặc VPN",
+    "Mặc định có, vì mọi đường cáp riêng của AWS đều dùng IPsec",
+    "Mặc định có, nhưng chỉ với lưu lượng đi tới các dịch vụ công cộng",
+    "Không, và cũng không có cách nào để bổ sung mã hóa cho nó"
+   ],
+   "e": "Riêng tư không đồng nghĩa với mã hóa. AWS nêu rõ Direct Connect không mã hóa mặc định; có thể kết hợp VPN hoặc dùng MACsec ở nơi hỗ trợ.",
+   "n": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html"
+  },
+  {
+   "tp": "Site-to-Site VPN, Direct Connect",
+   "loai": "nhu-the-nao",
+   "q": "Mỗi kết nối Site-to-Site VPN được cung cấp hai đường hầm (tunnel). Hai đường hầm đó để làm gì?",
+   "o": [
+    "Để còn đường dùng khi một đường hầm gặp sự cố",
+    "Để một đường chỉ gửi đi và một đường chỉ nhận về",
+    "Để một đường mã hóa dữ liệu và một đường truyền khóa",
+    "Để mỗi đường phục vụ riêng một Availability Zone"
+   ],
+   "e": "Hai đường hầm phục vụ tính sẵn sàng cao. Muốn hưởng lợi thì thiết bị phía bạn phải cấu hình cả hai.",
+   "n": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  },
+  {
+   "tp": "Site-to-Site VPN, Direct Connect",
+   "loai": "khi-nao",
+   "q": "Công ty cần nối văn phòng vào VPC ngay trong tuần này, lưu lượng ít và chấp nhận độ trễ dao động. Chọn gì?",
+   "o": [
+    "Site-to-Site VPN",
+    "Direct Connect",
+    "Transit Gateway peering",
+    "Global Accelerator"
+   ],
+   "e": "VPN chạy trên đường Internet có sẵn nên triển khai nhanh. Direct Connect cần lắp đặt đường vật lý. Hai lựa chọn còn lại không nối văn phòng vào VPC.",
+   "n": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  },
+  {
+   "tp": "Site-to-Site VPN, Direct Connect",
+   "loai": "khi-nao",
+   "q": "Nhu cầu nào là lý do rõ nhất để chọn Direct Connect thay vì VPN qua Internet?",
+   "o": [
+    "Truyền khối dữ liệu lớn thường xuyên, cần độ trễ ổn định",
+    "Cần kết nối chạy được ngay trong ngày với chi phí thấp nhất",
+    "Cần dữ liệu được mã hóa sẵn mà không phải cấu hình gì thêm",
+    "Cần cho nhân viên đang đi công tác truy cập vào máy chủ nội bộ"
+   ],
+   "e": "Direct Connect cho trải nghiệm mạng ổn định hơn vì không đi qua Internet. Nó không triển khai trong ngày, không mã hóa sẵn và không dành cho từng người dùng.",
+   "n": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/encryption-in-transit.html"
+  },
+  {
+   "tp": "Site-to-Site VPN, Direct Connect",
+   "loai": "vi-sao",
+   "q": "Vì sao nhiều hệ thống dùng Direct Connect vẫn cấu hình thêm Site-to-Site VPN làm dự phòng?",
+   "o": [
+    "Vì đường vật lý có thể đứt, còn VPN đi theo đường Internet độc lập",
+    "Vì Direct Connect chỉ truyền được một chiều, chiều về phải đi qua VPN",
+    "Vì Direct Connect chỉ tới được dịch vụ công cộng, không vào được VPC",
+    "Vì Direct Connect cần VPN để đổi IP riêng thành public IP trước khi gửi"
+   ],
+   "e": "VPN là đường dự phòng chi phí thấp khi đường chính hỏng. Direct Connect truyền hai chiều và vào được VPC qua private virtual interface.",
+   "n": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_network_topology_ha_conn_private_networks.html"
+  },
+  {
+   "tp": "Site-to-Site VPN, Direct Connect",
+   "loai": "vi-sao",
+   "q": "Vì sao cần VPN hoặc Direct Connect, thay vì để máy on-premises gọi thẳng vào IP riêng của EC2?",
+   "o": [
+    "Vì IP riêng của VPC không định tuyến được trên Internet công cộng",
+    "Vì IP riêng của EC2 tự thay đổi mỗi khi có máy bên ngoài gọi vào",
+    "Vì EC2 chỉ nhận kết nối từ những máy có tài khoản IAM hợp lệ",
+    "Vì AWS chặn mọi lưu lượng xuất phát từ trung tâm dữ liệu khác"
+   ],
+   "e": "Mặc định máy trong VPC không liên lạc được với mạng on-premises qua IP riêng. Cần một kết nối đưa hai mạng riêng lại với nhau và tuyến đi qua kết nối đó.",
+   "n": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  },
+  {
+   "tp": "Site-to-Site VPN, Direct Connect",
+   "loai": "o-dau",
+   "q": "Trong Site-to-Site VPN, thành phần nào nằm ở phía AWS, là điểm cuối của đường hầm?",
+   "o": [
+    "Virtual private gateway hoặc Transit Gateway",
+    "Customer gateway device hoặc router của công ty",
+    "Internet Gateway hoặc NAT Gateway",
+    "Application Load Balancer hoặc Network Load Balancer"
+   ],
+   "e": "Phía AWS là virtual private gateway (gắn một VPC) hoặc Transit Gateway. Customer gateway device là thiết bị ở phía bạn.",
+   "n": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+  },
+  {
+   "tp": "Site-to-Site VPN, Direct Connect",
+   "loai": "o-dau",
+   "q": "Đường cáp của Direct Connect nối router của bạn với router của AWS tại đâu?",
+   "o": [
+    "Tại một Direct Connect location",
+    "Tại một subnet công cộng trong VPC",
+    "Tại một điểm biên của CloudFront",
+    "Tại một Availability Zone bạn chọn"
+   ],
+   "e": "Hai đầu cáp gặp nhau ở Direct Connect location, địa điểm này gắn với một Region. Từ đó mới tạo virtual interface để vào VPC hoặc dịch vụ công cộng.",
+   "n": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+  },
+  {
+   "tp": "Elastic Load Balancing",
+   "loai": "la-gi",
+   "q": "Elastic Load Balancing là gì?",
+   "o": [
+    "Dịch vụ nhận lưu lượng vào và chia tới các đích đang khỏe",
+    "Dịch vụ tự tăng hoặc giảm số EC2 theo mức tải của ứng dụng",
+    "Dịch vụ lưu bản sao nội dung ở gần người dùng để trả nhanh hơn",
+    "Dịch vụ trả lời truy vấn tên miền bằng IP của máy chủ gần nhất"
+   ],
+   "e": "Load balancer phân phối lưu lượng và theo dõi sức khỏe của đích. Tự tăng giảm số máy là Auto Scaling, thường đi kèm nhưng là dịch vụ khác.",
+   "n": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+  },
+  {
+   "tp": "Elastic Load Balancing",
+   "loai": "la-gi",
+   "q": "Khác biệt cốt lõi giữa Application Load Balancer (ALB) và Network Load Balancer (NLB) là gì?",
+   "o": [
+    "ALB hiểu nội dung HTTP, NLB làm việc ở mức kết nối TCP, UDP",
+    "ALB chỉ dùng cho container, NLB chỉ dùng cho các máy EC2",
+    "ALB chỉ dùng trong nội bộ VPC, NLB chỉ dùng cho Internet",
+    "ALB chia tải trong một AZ, NLB chia tải giữa các Region"
+   ],
+   "e": "ALB hoạt động ở lớp 7, NLB ở lớp 4. Cả hai đều dùng được cho nội bộ hoặc Internet và nhiều loại đích.",
+   "n": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+  },
+  {
+   "tp": "Elastic Load Balancing",
+   "loai": "nhu-the-nao",
+   "q": "Một máy đích không vượt qua health check. Load balancer làm gì?",
+   "o": [
+    "Ngừng gửi lưu lượng tới máy đó, gửi lại khi máy khỏe trở lại",
+    "Khởi động lại máy đó, rồi tiếp tục gửi lưu lượng như bình thường",
+    "Xóa máy đó khỏi hệ thống và tự tạo một máy mới để thay thế",
+    "Giữ nguyên lưu lượng, chỉ gửi cảnh báo cho người quản trị"
+   ],
+   "e": "Load balancer chỉ quyết định nơi gửi lưu lượng. Thay máy hỏng là việc của Auto Scaling.",
+   "n": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+  },
+  {
+   "tp": "Elastic Load Balancing",
+   "loai": "nhu-the-nao",
+   "q": "ALB nhận hai yêu cầu cùng tên miền: /api/don-hang và /hinh-anh/a.png. Nó có thể làm gì mà NLB không tự làm được?",
+   "o": [
+    "Dựa vào đường dẫn để gửi tới hai nhóm đích khác nhau",
+    "Kiểm tra sức khỏe để tránh gửi tới các đích đang bị hỏng",
+    "Phân phối lưu lượng tới các đích ở nhiều Availability Zone",
+    "Lắng nghe trên một cổng rồi chuyển tiếp tới nhóm đích"
+   ],
+   "e": "Luật theo đường dẫn cần đọc được nội dung HTTP, tức lớp 7. Ba khả năng còn lại NLB cũng có.",
+   "n": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-condition-types.html"
+  },
+  {
+   "tp": "Elastic Load Balancing",
+   "loai": "khi-nao",
+   "q": "Máy chủ game dùng UDP cần cân bằng tải trong một Region. Chọn loại nào?",
+   "o": [
+    "Network Load Balancer",
+    "Application Load Balancer",
+    "Gateway Load Balancer",
+    "Classic Load Balancer"
+   ],
+   "e": "NLB hỗ trợ TCP và UDP cho ứng dụng. ALB dành cho HTTP và HTTPS. Gateway Load Balancer dành cho thiết bị mạng ảo như tường lửa.",
+   "n": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+  },
+  {
+   "tp": "Elastic Load Balancing",
+   "loai": "khi-nao",
+   "q": "Khi nào cần Gateway Load Balancer?",
+   "o": [
+    "Khi muốn đưa lưu lượng qua một cụm tường lửa ảo có thể co giãn",
+    "Khi muốn chia yêu cầu HTTP theo tên miền tới nhiều dịch vụ nhỏ",
+    "Khi muốn chia lưu lượng người dùng giữa hai Region khác nhau",
+    "Khi muốn máy riêng tư gọi ra Internet qua nhiều địa chỉ IP"
+   ],
+   "e": "Gateway Load Balancer dùng để triển khai và co giãn thiết bị ảo như tường lửa, hệ thống phát hiện xâm nhập. Chia theo tên miền là việc của ALB.",
+   "n": "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+  },
+  {
+   "tp": "Elastic Load Balancing",
+   "loai": "vi-sao",
+   "q": "Vì sao đặt load balancer trước nhóm máy ứng dụng thay vì cho người dùng gọi thẳng từng máy?",
+   "o": [
+    "Để có một điểm vào cố định, thêm bớt hay hỏng máy không ảnh hưởng người dùng",
+    "Để mỗi người dùng luôn được phục vụ bởi một máy riêng dành cho họ",
+    "Để các máy ứng dụng không cần chạy ở nhiều Availability Zone nữa",
+    "Để dữ liệu giữa các máy ứng dụng được tự động đồng bộ với nhau"
+   ],
+   "e": "Load balancer là điểm tiếp xúc duy nhất với client, che đi sự thay đổi phía sau. Vẫn cần chạy nhiều AZ và load balancer không đồng bộ dữ liệu.",
+   "n": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+  },
+  {
+   "tp": "Elastic Load Balancing",
+   "loai": "vi-sao",
+   "q": "Vì sao nên bật nhiều Availability Zone cho load balancer?",
+   "o": [
+    "Để khi một AZ hỏng, lưu lượng vẫn tới được đích ở AZ khác",
+    "Để mỗi AZ xử lý riêng một loại giao thức của ứng dụng",
+    "Để người dùng tự chọn được AZ mà họ muốn truy cập vào",
+    "Để ứng dụng chạy được ở nhiều Region mà không cần Route 53"
+   ],
+   "e": "Nhiều AZ giúp chịu lỗi khi một AZ gặp sự cố. Load balancer hoạt động trong một Region, không thay được việc định tuyến giữa các Region.",
+   "n": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+  },
+  {
+   "tp": "Elastic Load Balancing",
+   "loai": "o-dau",
+   "q": "Ứng dụng web ba lớp điển hình: máy ứng dụng ở private subnet, phục vụ người dùng Internet. Load balancer công khai đặt ở đâu?",
+   "o": [
+    "Ở public subnet, đứng giữa người dùng và máy ứng dụng",
+    "Ở private subnet, đứng giữa máy ứng dụng và cơ sở dữ liệu",
+    "Ở ngoài VPC, đứng giữa Route 53 và Internet Gateway",
+    "Ở public subnet, đứng giữa máy ứng dụng và NAT Gateway"
+   ],
+   "e": "Load balancer công khai cần public subnet để Internet tới được, còn máy ứng dụng ở phía sau vẫn riêng tư.",
+   "n": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+  },
+  {
+   "tp": "Elastic Load Balancing",
+   "loai": "o-dau",
+   "q": "Load balancer (ALB, NLB) hoạt động trong phạm vi nào?",
+   "o": [
+    "Một Region, trải trên các Availability Zone được bật",
+    "Một Availability Zone, mỗi nơi cần tạo riêng một cái",
+    "Toàn cầu, tự chuyển người dùng tới Region gần nhất",
+    "Một subnet, chỉ gửi tới các đích cùng subnet với nó"
+   ],
+   "e": "ELB tạo node ở từng AZ được bật trong một Region. Phân phối giữa các Region cần Route 53 hoặc Global Accelerator.",
+   "n": "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/how-elastic-load-balancing-works.html"
+  },
+  {
+   "tp": "Route 53",
+   "loai": "la-gi",
+   "q": "Amazon Route 53 là gì?",
+   "o": [
+    "Dịch vụ DNS, kèm đăng ký tên miền và kiểm tra sức khỏe",
+    "Dịch vụ định tuyến gói tin giữa các subnet trong một VPC",
+    "Dịch vụ cân bằng tải, chuyển tiếp từng yêu cầu HTTP tới máy",
+    "Dịch vụ phân phối nội dung, lưu bản sao ở các điểm biên"
+   ],
+   "e": "Ba chức năng chính là đăng ký tên miền, định tuyến DNS và kiểm tra sức khỏe. \"Route\" ở đây là trả lời DNS, không phải chuyển gói tin.",
+   "n": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+  },
+  {
+   "tp": "Route 53",
+   "loai": "la-gi",
+   "q": "Private hosted zone là gì?",
+   "o": [
+    "Vùng chứa bản ghi DNS chỉ có hiệu lực trong các VPC được gắn",
+    "Vùng chứa bản ghi DNS công khai nhưng được che thông tin chủ sở hữu",
+    "Phần mạng riêng trong VPC, chỉ chứa các máy chủ phân giải tên miền",
+    "Danh sách tên miền bị cấm truy cập từ các máy nằm trong VPC"
+   ],
+   "e": "Private hosted zone quyết định cách trả lời truy vấn DNS bên trong các VPC đã liên kết. Che thông tin chủ sở hữu là tính năng khác của đăng ký tên miền.",
+   "n": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/hosted-zones-private.html"
+  },
+  {
+   "tp": "Route 53",
+   "loai": "nhu-the-nao",
+   "q": "Trình duyệt mở một trang web dùng Route 53. Dữ liệu của trang có đi qua Route 53 không?",
+   "o": [
+    "Không, Route 53 chỉ trả địa chỉ, sau đó trình duyệt gọi thẳng máy chủ",
+    "Có, Route 53 nhận yêu cầu rồi chuyển tiếp tới máy chủ khỏe nhất",
+    "Có, nhưng chỉ khi bản ghi dùng chính sách định tuyến theo độ trễ",
+    "Không, trừ khi trang web được đặt trên máy chủ nằm trong AWS"
+   ],
+   "e": "Route 53 chỉ tham gia ở bước phân giải tên. Vì vậy sau khi client đã có địa chỉ, Route 53 không can thiệp được vào kết nối đang diễn ra.",
+   "n": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+  },
+  {
+   "tp": "Route 53",
+   "loai": "nhu-the-nao",
+   "q": "Bản ghi Alias trỏ tới một ALB. IP của ALB thay đổi thì sao?",
+   "o": [
+    "Route 53 trả IP hiện tại của ALB, không cần sửa bản ghi",
+    "Bản ghi ngừng hoạt động cho đến khi bạn cập nhật IP mới",
+    "Route 53 vẫn trả IP cũ, vì Alias lưu cố định lúc tạo",
+    "Route 53 trả tên của ALB, client tự phân giải bước tiếp theo"
+   ],
+   "e": "Alias liên kết với tài nguyên chứ không lưu IP cố định. Trả về một tên khác để client phân giải tiếp là cách của CNAME.",
+   "n": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html"
+  },
+  {
+   "tp": "Route 53",
+   "loai": "khi-nao",
+   "q": "Cần cho tên miền gốc congty.vn (không có www) trỏ tới CloudFront. Dùng bản ghi nào?",
+   "o": [
+    "Alias",
+    "CNAME",
+    "MX",
+    "TXT"
+   ],
+   "e": "Đỉnh vùng không đặt được CNAME, còn Alias thì được. MX dành cho thư điện tử, TXT chứa văn bản.",
+   "n": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html"
+  },
+  {
+   "tp": "Route 53",
+   "loai": "khi-nao",
+   "q": "Muốn đưa phiên bản mới của ứng dụng ra cho khoảng 10% truy vấn trước. Chính sách định tuyến nào phù hợp?",
+   "o": [
+    "Weighted",
+    "Failover",
+    "Geolocation",
+    "Latency"
+   ],
+   "e": "Weighted chia theo tỉ lệ bạn đặt. Failover là chính-phụ, Geolocation theo vị trí người dùng, Latency theo Region có độ trễ tốt nhất.",
+   "n": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+  },
+  {
+   "tp": "Route 53",
+   "loai": "vi-sao",
+   "q": "Vì sao dùng tên miền qua DNS thay vì để ứng dụng khách ghi cứng IP của máy chủ?",
+   "o": [
+    "Để đổi máy chủ phía sau mà không phải sửa ứng dụng khách",
+    "Để dữ liệu giữa khách và máy chủ được mã hóa tự động",
+    "Để máy chủ không cần có địa chỉ IP nào nữa khi hoạt động",
+    "Để mọi yêu cầu của khách được Route 53 kiểm tra trước"
+   ],
+   "e": "Tên miền là lớp trung gian ổn định che địa chỉ thật. DNS không mã hóa dữ liệu ứng dụng, và máy chủ vẫn cần IP.",
+   "n": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/Welcome.html"
+  },
+  {
+   "tp": "Route 53",
+   "loai": "vi-sao",
+   "q": "Vì sao cần gắn health check với định tuyến failover của Route 53?",
+   "o": [
+    "Để Route 53 biết khi nào ngừng trả địa chỉ của máy chủ chính",
+    "Để Route 53 tự sửa lỗi trên máy chủ chính trước khi chuyển đi",
+    "Để Route 53 chép dữ liệu từ máy chủ chính sang máy dự phòng",
+    "Để Route 53 ngắt ngay những kết nối đang mở tới máy chủ chính"
+   ],
+   "e": "Health check cung cấp tín hiệu để đổi câu trả lời DNS. Nó không sửa máy, không sao chép dữ liệu và không tác động tới kết nối đang mở.",
+   "n": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html"
+  },
+  {
+   "tp": "Route 53",
+   "loai": "o-dau",
+   "q": "Người dùng mở https://shop.vn, hệ thống có Route 53, CloudFront và ALB. Route 53 tham gia ở bước nào?",
+   "o": [
+    "Đầu tiên, trước khi trình duyệt mở kết nối tới CloudFront",
+    "Giữa CloudFront và ALB, để chia yêu cầu tới các máy ứng dụng",
+    "Sau ALB, để chọn máy ứng dụng nào sẽ xử lý yêu cầu",
+    "Cuối cùng, để đưa phản hồi về đúng trình duyệt đã gọi"
+   ],
+   "e": "Phải phân giải tên thành địa chỉ trước thì mới mở được kết nối. Chọn máy xử lý là việc của ALB.",
+   "n": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+  },
+  {
+   "tp": "Route 53",
+   "loai": "o-dau",
+   "q": "Ứng dụng chạy ở hai Region, mỗi Region có một ALB. Route 53 có thể đứng ở vị trí nào?",
+   "o": [
+    "Phía trên hai ALB, chọn Region để trả lời cho từng truy vấn",
+    "Bên trong mỗi ALB, chọn máy ứng dụng cho từng yêu cầu",
+    "Giữa hai VPC, chuyển gói tin từ Region này sang Region kia",
+    "Phía sau hai ALB, đồng bộ cơ sở dữ liệu giữa hai Region"
+   ],
+   "e": "Route 53 chọn điểm đến ở mức DNS nên phù hợp để phân phối giữa các Region, ví dụ theo độ trễ hoặc failover.",
+   "n": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+  },
+  {
+   "tp": "CloudFront, Global Accelerator",
+   "loai": "la-gi",
+   "q": "Amazon CloudFront là gì?",
+   "o": [
+    "Mạng phân phối nội dung, phục vụ qua các điểm biên toàn cầu",
+    "Kho lưu trữ đối tượng, giữ bản gốc của các file tĩnh",
+    "Dịch vụ DNS, trả về địa chỉ của máy chủ ở gần người dùng",
+    "Tường lửa ứng dụng web, chặn những yêu cầu HTTP độc hại"
+   ],
+   "e": "CloudFront là CDN. Bản gốc nằm ở origin như S3. Tường lửa ứng dụng là AWS WAF, có thể gắn vào CloudFront.",
+   "n": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+  },
+  {
+   "tp": "CloudFront, Global Accelerator",
+   "loai": "la-gi",
+   "q": "AWS Global Accelerator là gì?",
+   "o": [
+    "Dịch vụ cấp IP anycast cố định, đưa lưu lượng vào mạng AWS từ điểm biên",
+    "Dịch vụ giữ bản sao của ảnh và video ở điểm biên để tải nhanh hơn",
+    "Dịch vụ tự nhân bản ứng dụng của bạn sang Region gần người dùng nhất",
+    "Dịch vụ nén dữ liệu trước khi truyền để giảm dung lượng đường truyền"
+   ],
+   "e": "Global Accelerator cải thiện đường đi, không lưu nội dung và không tự nhân bản ứng dụng. Bạn phải tự triển khai ứng dụng ở các Region.",
+   "n": "https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-components.html"
+  },
+  {
+   "tp": "CloudFront, Global Accelerator",
+   "loai": "nhu-the-nao",
+   "q": "Người dùng yêu cầu một ảnh chưa có trong cache của CloudFront. Điều gì xảy ra?",
+   "o": [
+    "CloudFront lấy ảnh từ origin, trả cho người dùng và giữ lại bản sao",
+    "CloudFront trả lỗi không tìm thấy, cho tới khi bạn tải ảnh lên điểm biên",
+    "CloudFront chuyển hướng trình duyệt để tải ảnh thẳng từ origin",
+    "CloudFront chờ nhận đủ ảnh ở mọi điểm biên rồi mới trả cho người dùng"
+   ],
+   "e": "Khi trượt cache, CloudFront tự gọi về origin, vừa trả vừa lưu cho lần sau. Bạn không cần đẩy file lên từng điểm biên.",
+   "n": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+  },
+  {
+   "tp": "CloudFront, Global Accelerator",
+   "loai": "nhu-the-nao",
+   "q": "Region chính của ứng dụng gặp sự cố. Với Global Accelerator đã khai báo hai Region, client cần làm gì?",
+   "o": [
+    "Vẫn dùng IP cũ, lưu lượng được đưa sang endpoint còn khỏe",
+    "Phân giải lại tên miền để nhận bộ IP của Region dự phòng",
+    "Chờ người quản trị gắn bộ IP cũ sang Region dự phòng",
+    "Đổi sang cổng khác, vì mỗi Region dùng một cổng riêng"
+   ],
+   "e": "IP tĩnh không đổi, chỉ endpoint phía sau thay đổi theo sức khỏe. Nhờ vậy không phụ thuộc DNS cache ở client.",
+   "n": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+  },
+  {
+   "tp": "CloudFront, Global Accelerator",
+   "loai": "khi-nao",
+   "q": "Trang tin tức nhiều ảnh, người đọc ở nhiều nước, phần lớn nội dung giống nhau cho mọi người. Chọn gì?",
+   "o": [
+    "CloudFront",
+    "Global Accelerator",
+    "Transit Gateway",
+    "NAT Gateway"
+   ],
+   "e": "Nội dung dùng lại cho nhiều người nên cache ở điểm biên có lợi nhất. Global Accelerator không cache nên origin vẫn phải trả mọi lượt tải.",
+   "n": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+  },
+  {
+   "tp": "CloudFront, Global Accelerator",
+   "loai": "khi-nao",
+   "q": "Ứng dụng thoại dùng UDP, người dùng toàn cầu, đối tác yêu cầu khai báo sẵn IP cố định. Chọn gì?",
+   "o": [
+    "Global Accelerator",
+    "CloudFront",
+    "Route 53 theo độ trễ",
+    "Application Load Balancer"
+   ],
+   "e": "Global Accelerator hỗ trợ TCP và UDP, có IP tĩnh. CloudFront phục vụ nội dung web, còn ALB dành cho HTTP và HTTPS trong một Region.",
+   "n": "https://aws.amazon.com/global-accelerator/faqs/"
+  },
+  {
+   "tp": "CloudFront, Global Accelerator",
+   "loai": "vi-sao",
+   "q": "Vì sao CloudFront làm giảm tải cho máy chủ gốc?",
+   "o": [
+    "Vì nhiều yêu cầu được trả lời ngay từ cache ở điểm biên",
+    "Vì nó tự thêm máy chủ gốc mỗi khi số yêu cầu tăng cao",
+    "Vì nó từ chối bớt các yêu cầu khi máy chủ gốc bị quá tải",
+    "Vì nó chuyển phần xử lý của máy chủ gốc sang trình duyệt"
+   ],
+   "e": "Yêu cầu trúng cache không cần về origin. Tự thêm máy là việc của Auto Scaling.",
+   "n": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
+  },
+  {
+   "tp": "CloudFront, Global Accelerator",
+   "loai": "vi-sao",
+   "q": "Global Accelerator không cache nội dung, vậy vì sao nó vẫn giúp ứng dụng nhanh và ổn định hơn?",
+   "o": [
+    "Vì phần lớn quãng đường đi trên mạng AWS thay vì Internet công cộng",
+    "Vì nó giảm kích thước gói tin trước khi gửi tới máy chủ của ứng dụng",
+    "Vì nó xử lý yêu cầu ngay tại điểm biên mà không cần tới ứng dụng",
+    "Vì nó tăng cấu hình của máy chủ khi phát hiện độ trễ đang tăng lên"
+   ],
+   "e": "Lưu lượng vào mạng AWS từ điểm biên gần người dùng rồi đi trên mạng toàn cầu của AWS. Yêu cầu vẫn phải tới ứng dụng để xử lý.",
+   "n": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+  },
+  {
+   "tp": "CloudFront, Global Accelerator",
+   "loai": "o-dau",
+   "q": "CloudFront đứng ở đâu trong một ứng dụng web dùng S3 chứa ảnh và ALB phục vụ API?",
+   "o": [
+    "Giữa người dùng và các origin là S3 với ALB",
+    "Giữa ALB và các máy ứng dụng nằm phía sau nó",
+    "Giữa máy ứng dụng và bucket S3 chứa ảnh",
+    "Bên trong VPC, cùng public subnet với ALB"
+   ],
+   "e": "CloudFront là lớp ngoài cùng nhận yêu cầu, rồi mới gọi về origin. Một distribution có thể có nhiều origin. Nó chạy ở điểm biên, không nằm trong VPC.",
+   "n": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+  },
+  {
+   "tp": "CloudFront, Global Accelerator",
+   "loai": "o-dau",
+   "q": "Thành phần nào có thể là endpoint đứng ngay phía sau một standard accelerator của Global Accelerator?",
+   "o": [
+    "Application Load Balancer trong một Region",
+    "Bucket S3 chứa các file tĩnh của trang web",
+    "CloudFront distribution của ứng dụng đó",
+    "Route table của subnet chứa ứng dụng"
+   ],
+   "e": "Endpoint của standard accelerator gồm ALB, NLB, EC2 hoặc Elastic IP.",
+   "n": "https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-how-it-works.html"
+  },
+  {
+   "tp": "API Gateway",
+   "loai": "la-gi",
+   "q": "Amazon API Gateway là gì?",
+   "o": [
+    "Dịch vụ tạo, công bố, bảo vệ và theo dõi API ở mọi quy mô",
+    "Dịch vụ nối nhiều VPC với nhau qua một bộ định tuyến chung",
+    "Dịch vụ chạy mã nguồn theo sự kiện mà không cần quản lý máy chủ",
+    "Dịch vụ cho máy trong private subnet gọi các API trên Internet"
+   ],
+   "e": "API Gateway là cửa trước của API. Chạy mã là Lambda, thường đứng sau API Gateway. Chữ \"gateway\" ở đây không liên quan tới định tuyến mạng như Transit Gateway hay NAT Gateway.",
+   "n": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+  },
+  {
+   "tp": "API Gateway",
+   "loai": "la-gi",
+   "q": "Trong API Gateway, WebSocket API khác REST API ở điểm nào?",
+   "o": [
+    "Giữ kết nối hai chiều, máy chủ chủ động gửi tin cho client được",
+    "Chỉ nhận dữ liệu dạng file, dùng để tải nội dung dung lượng lớn",
+    "Chỉ gọi được từ trong VPC, không nhận yêu cầu từ Internet",
+    "Trả lời từng yêu cầu độc lập, không giữ trạng thái kết nối"
+   ],
+   "e": "WebSocket cho giao tiếp hai chiều có trạng thái. Trả lời từng yêu cầu độc lập, không trạng thái là đặc điểm của REST.",
+   "n": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+  },
+  {
+   "tp": "API Gateway",
+   "loai": "nhu-the-nao",
+   "q": "Client gọi một API trên API Gateway, phần xử lý viết bằng Lambda. Trình tự nào đúng?",
+   "o": [
+    "API Gateway nhận và kiểm tra yêu cầu, gọi Lambda, rồi trả kết quả",
+    "Lambda nhận yêu cầu trước, rồi gọi API Gateway để kiểm tra quyền",
+    "API Gateway trả địa chỉ của Lambda để client tự gọi trực tiếp",
+    "API Gateway chép mã của Lambda về và tự chạy ngay tại chỗ"
+   ],
+   "e": "API Gateway đứng giữa client và phần xử lý, client không cần biết phía sau là gì.",
+   "n": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+  },
+  {
+   "tp": "API Gateway",
+   "loai": "nhu-the-nao",
+   "q": "API Gateway cần gọi tới một ALB nội bộ nằm trong private subnet. Cách nào đúng?",
+   "o": [
+    "Dùng private integration thông qua VPC link",
+    "Chuyển ALB sang public subnet, vì đó là cách duy nhất",
+    "Đặt API Gateway vào cùng private subnet với ALB đó",
+    "Dùng NAT Gateway để nhận kết nối từ API Gateway vào"
+   ],
+   "e": "VPC link cho API Gateway tới tài nguyên riêng tư mà không phải công khai chúng. NAT Gateway không nhận kết nối từ ngoài vào, còn API Gateway không nằm trong subnet của bạn.",
+   "n": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-develop-integrations-private.html"
+  },
+  {
+   "tp": "API Gateway",
+   "loai": "khi-nao",
+   "q": "Nhu cầu nào là lý do rõ nhất để dùng API Gateway thay vì chỉ dùng ALB?",
+   "o": [
+    "Cần cấp API key và giới hạn số lần gọi theo từng khách hàng",
+    "Cần chia yêu cầu theo đường dẫn tới hai nhóm máy khác nhau",
+    "Cần kiểm tra sức khỏe của các máy EC2 đứng phía sau",
+    "Cần nhận lưu lượng HTTPS từ người dùng trên Internet"
+   ],
+   "e": "Quản lý API key và giới hạn theo từng client là tính năng của REST API trong API Gateway. Ba nhu cầu còn lại ALB làm được.",
+   "n": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html"
+  },
+  {
+   "tp": "API Gateway",
+   "loai": "khi-nao",
+   "q": "Bạn cần một API đơn giản gọi Lambda, không cần API key, request validation hay tích hợp WAF, và ưu tiên chi phí thấp. Chọn loại nào?",
+   "o": [
+    "HTTP API",
+    "REST API",
+    "WebSocket API",
+    "Private REST API"
+   ],
+   "e": "HTTP API có ít tính năng hơn với giá thấp hơn. REST API đáng chọn khi cần các tính năng vừa loại ra. WebSocket dành cho giao tiếp hai chiều.",
+   "n": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html"
+  },
+  {
+   "tp": "API Gateway",
+   "loai": "vi-sao",
+   "q": "Vì sao đặt API Gateway trước nhiều dịch vụ nhỏ, thay vì để client gọi thẳng từng dịch vụ?",
+   "o": [
+    "Để xử lý xác thực, giới hạn tốc độ và theo dõi ở một chỗ",
+    "Để các dịch vụ nhỏ dùng chung một cơ sở dữ liệu với nhau",
+    "Để các dịch vụ nhỏ không cần kiểm tra dữ liệu đầu vào nữa",
+    "Để mã nguồn của các dịch vụ nhỏ được gộp lại làm một"
+   ],
+   "e": "API Gateway gom các việc chung ở cửa trước và che cấu trúc bên trong. Dịch vụ phía sau vẫn cần tự kiểm tra dữ liệu nghiệp vụ.",
+   "n": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+  },
+  {
+   "tp": "API Gateway",
+   "loai": "vi-sao",
+   "q": "Vì sao nên giới hạn tốc độ gọi (throttling) tại API Gateway?",
+   "o": [
+    "Để lượng gọi tăng đột biến không làm quá tải phần xử lý phía sau",
+    "Để mọi yêu cầu đều được xử lý theo đúng thứ tự client gửi đến",
+    "Để các phản hồi lỗi từ phần xử lý phía sau được tự động sửa lại",
+    "Để client không cần gửi thông tin xác thực trong mỗi lần gọi nữa"
+   ],
+   "e": "Throttling chặn lượng gọi vượt mức ngay ở cửa trước. Nó không bảo đảm thứ tự và không thay việc xác thực.",
+   "n": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+  },
+  {
+   "tp": "API Gateway",
+   "loai": "o-dau",
+   "q": "Trong kiến trúc serverless điển hình, API Gateway đứng ở đâu?",
+   "o": [
+    "Giữa ứng dụng khách và các hàm Lambda",
+    "Giữa các hàm Lambda và cơ sở dữ liệu",
+    "Giữa private subnet và Internet Gateway",
+    "Giữa Route 53 và máy chủ tên miền gốc"
+   ],
+   "e": "API Gateway là cửa trước nhận yêu cầu của client rồi gọi Lambda. Lambda tự gọi cơ sở dữ liệu.",
+   "n": "https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html"
+  },
+  {
+   "tp": "API Gateway",
+   "loai": "o-dau",
+   "q": "REST API loại edge-optimized đưa yêu cầu của client đi vào từ đâu?",
+   "o": [
+    "Từ điểm hiện diện gần client của CloudFront",
+    "Từ Internet Gateway trong VPC của bạn",
+    "Từ Direct Connect location gần client nhất",
+    "Từ một Interface Endpoint trong VPC của client"
+   ],
+   "e": "Loại edge-optimized thường đưa yêu cầu tới CloudFront POP gần nhất, hợp với client phân tán. Loại private mới được gọi qua Interface Endpoint trong VPC.",
+   "n": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html"
+  }
+ ],
+ "seed": "bbdb38419e37672630187f24f87f56684f15af2c"
+}

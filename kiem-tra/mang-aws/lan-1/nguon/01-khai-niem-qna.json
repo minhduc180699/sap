@@ -1,0 +1,20 @@
+[
+ {
+  "q": "EC2 có public IPv4 gửi gói tin ra Internet. Internet Gateway làm gì với địa chỉ của gói tin đó?",
+  "hoi": "Tại sao một EC2 nằm sau Internet Gateway lại có thể có public IP?",
+  "dap": "Vì public IP không nằm trên EC2. Nó là **một dòng ánh xạ do AWS giữ**: public IP này ứng với IP riêng của máy kia. \"EC2 có public IP\" là cách nói tắt của \"có một public IP được gán cho EC2 này\".\n\n**Ví dụ:** EC2 có IP riêng 10.0.1.25, được gán public IP 54.1.2.3.\n- Chiều ra: máy gửi gói tin với nguồn 10.0.1.25. Internet Gateway đổi nguồn thành 54.1.2.3.\n- Chiều vào: gói tin gửi tới 54.1.2.3. Internet Gateway đổi đích thành 10.0.1.25 rồi chuyển vào máy.\n- Trong máy, lệnh `ip addr` chỉ thấy 10.0.1.25.\n\n**Chỗ dễ nhầm:** router ở nhà có một public IP, cả nhà dùng chung, nên máy phía sau không có public IP riêng. Internet Gateway không làm vậy. Nó không có một IP chung cho cả VPC, mà dịch một-một: mỗi EC2 được gán một public IP riêng. Thứ hoạt động giống router ở nhà là **NAT Gateway**.\n\n**Vì sao phương án \"giữ nguyên địa chỉ\" sai:** hệ điều hành không biết public IP, nên gói tin rời máy vẫn mang IP riêng. IP riêng không đi được trên Internet, nên phải có bước đổi.\n\nNguồn: https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Internet_Gateway.html (mục IP addresses and NAT)",
+  "ngay": "2026-12-29"
+ },
+ {
+  "q": "EC2 có public IPv4 gửi gói tin ra Internet. Internet Gateway làm gì với địa chỉ của gói tin đó?",
+  "hoi": "Thành phần nào của AWS giữ mapping giữa public IP và IP riêng?",
+  "dap": "Tách làm hai việc:\n- **Nơi ghi mapping: card mạng ảo (ENI) của EC2.** Public IP hoặc Elastic IP là thuộc tính của ENI, đi kèm IP riêng trên ENI đó.\n- **Nơi dùng mapping để đổi địa chỉ: Internet Gateway.** Khi gói tin đi qua, nó đổi IP riêng thành public IP và ngược lại.\n\n**Vì sao ENI có public IP mà trong máy không thấy:** đây là thông tin AWS quản lý về ENI, ở bên ngoài hệ điều hành. Hệ điều hành chỉ được cấp IP riêng.\n\n**Tự xem mapping:**\n`aws ec2 describe-network-interfaces --network-interface-ids eni-xxx --query \"NetworkInterfaces[].PrivateIpAddresses[].[PrivateIpAddress,Association.PublicIp]\"`\n\n**Hệ quả:** Elastic IP gắn được vào ENI, nên chuyển ENI phụ sang máy khác thì địa chỉ đi theo. Public IP tự cấp thì bị thu hồi khi dừng máy, bật lại sẽ nhận IP mới.\n\n**Giới hạn:** các trang tài liệu đã đọc không nói bảng mapping được lưu trên phần cứng nào bên trong AWS. Họ mô tả Internet Gateway làm NAT một-một \"về mặt logic\".\n\nNguồn: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html và https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-instance-addressing.html",
+  "ngay": "2026-12-29"
+ },
+ {
+  "q": "EC2 có public IPv4 gửi gói tin ra Internet. Internet Gateway làm gì với địa chỉ của gói tin đó?",
+  "hoi": "ENI có do hệ điều hành quản lý không?",
+  "dap": "Không. **ENI là tài nguyên của AWS trong VPC**, bạn quản lý nó bằng console, CLI hoặc API của AWS. Hệ điều hành chỉ nhìn thấy ENI như một card mạng cắm vào máy (tên như `eth0`, `ens5`).\n\n**AWS quản lý (hệ điều hành không thấy):** public IP hoặc Elastic IP, Security Group, subnet chứa ENI, việc gắn ENI vào máy nào.\n**Hệ điều hành quản lý:** cấu hình của card mạng bên trong máy, như bật tắt card, IP riêng đang dùng, bảng định tuyến nội bộ, tường lửa của hệ điều hành.\n**Cả hai cùng thấy:** IP riêng và địa chỉ MAC. AWS cấp, hệ điều hành dùng theo.\n\n**Hình dung:** ENI giống card mạng kèm hồ sơ do AWS giữ. Hệ điều hành dùng được card nhưng không đọc được hồ sơ, và public IP nằm trong hồ sơ đó.\n\n**Hệ quả:** tự đặt public IP vào card mạng trong hệ điều hành không làm máy có public IP. Phải gán qua AWS.\n\nNguồn: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html",
+  "ngay": "2026-12-29"
+ }
+]
