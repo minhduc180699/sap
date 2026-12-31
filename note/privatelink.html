@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AWS PrivateLink</title>
+<style>
+body{font:16px/1.6 system-ui,"Segoe UI",sans-serif;color:#1c2430;background:#fff;max-width:1000px;margin:0 auto;padding:28px 24px 60px}
+h1{font-size:30px;margin:0 0 6px}h2{font-size:21px;margin:40px 0 8px;padding-top:14px;border-top:1px solid #d8dde4}h3{font-size:17px;margin:22px 0 4px}
+p,ul,ol{max-width:76ch;margin:6px 0 12px}li{margin:4px 0}
+nav{font-size:15px;margin:14px 0}nav a{margin-right:16px;white-space:nowrap}a{color:#0f5f8a}
+.w{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;background:#eef2f6}th,td{padding:8px 10px;border-bottom:1px solid #d8dde4;vertical-align:top}
+code{font:14px ui-monospace,Consolas,monospace;background:#eef2f6;padding:1px 4px;border-radius:3px}pre{background:#f3f5f8;padding:12px 14px;overflow-x:auto;border-radius:6px}pre code{background:none;padding:0}
+svg{display:block;width:100%;min-width:860px}svg text{font-size:13px;fill:#1c2430;text-anchor:middle}svg .b{font-weight:600}svg .s{font-size:12px;fill:#465163}svg .t{text-anchor:start;font-weight:600}
+.v{fill:#f4f8fc;stroke:#465163;stroke-width:1.5}.c{fill:#fff;stroke:#8a94a3;stroke-dasharray:6 4}.m{fill:#fff3dc;stroke:#a8751a;stroke-width:1.5}.n{fill:#fff;stroke:#1c2430;stroke-width:1.5}.e{fill:#dff2ef;stroke:#0f766e;stroke-width:2}
+.l{fill:none;stroke:#0f766e;stroke-width:2;marker-end:url(#a)}.r{stroke:#7b8594;stroke-dasharray:5 4;marker-end:url(#g)}
+@media print{h2{break-after:avoid}tr,svg{break-inside:avoid}nav{display:none}}
+</style></head><body>
+<h1>AWS PrivateLink</h1>
+<p>PrivateLink cho phép tài nguyên trong VPC gọi một dịch vụ ở VPC khác (của AWS, đối tác hoặc account khác) bằng <b>IP private</b>, như thể dịch vụ đó nằm ngay trong VPC của mình. Không cần Internet Gateway, NAT Gateway, IP public hay nối hai mạng với nhau.</p>
+<nav><a href="#thanhphan">Mổ xẻ thành phần</a><a href="#coche">Cơ chế</a><a href="#dns">DNS</a><a href="#loai">Các loại endpoint</a><a href="#baomat">Bảo mật</a><a href="#cungcap">Tự cung cấp dịch vụ</a><a href="#sosanh">So sánh</a><a href="#thietke">Thiết kế</a><a href="#loi">Xử lý lỗi</a><a href="#thi">Ôn thi</a></nav>
+
+<h2 id="thanhphan">1. Mổ xẻ PrivateLink: thành phần và chức năng</h2>
+<p>PrivateLink không phải một thiết bị đơn lẻ. Nó gồm 11 bộ phận, chia theo hai cách: <b>ai quản lý</b> (cột) và <b>là cấu hình hay phần chạy thật</b> (hàng). Số trong sơ đồ ứng với số trong bảng.</p>
+<div class="w"><svg viewBox="-8 0 976 410" role="img" aria-label="Cấu tạo PrivateLink: tầng cấu hình và tầng thực thi"><text x="192.5" y="18" class="b">Bên sử dụng</text><rect x="5" y="30" width="375" height="185" rx="10" class="c"/><rect x="5" y="275" width="375" height="125" rx="10" class="v"/><text x="480.0" y="18" class="b">AWS vận hành</text><rect x="390" y="30" width="180" height="185" rx="10" class="c"/><rect x="390" y="275" width="180" height="125" rx="10" class="v"/><text x="767.5" y="18" class="b">Bên cung cấp</text><rect x="580" y="30" width="375" height="185" rx="10" class="c"/><rect x="580" y="275" width="375" height="125" rx="10" class="v"/><text x="20" y="53" class="t">CẤU HÌNH (control plane)</text><text x="20" y="298" class="t">THỰC THI (data plane)</text><rect x="25" y="72" width="155" height="54" rx="7" class="n"/><text x="102.5" y="95.0" class="b">Interface Endpoint</text><text x="102.5" y="113.0" class="s">vpce-…</text><circle cx="25" cy="72" r="11" fill="#1c2430"/><text x="25" y="76" style="fill:#fff;font-size:12px;font-weight:700">1</text><rect x="205" y="72" width="155" height="54" rx="7" class="n"/><text x="282.5" y="95.0" class="b">Private DNS</text><text x="282.5" y="113.0" class="s">hosted zone ẩn</text><circle cx="205" cy="72" r="11" fill="#1c2430"/><text x="205" y="76" style="fill:#fff;font-size:12px;font-weight:700">2</text><rect x="25" y="146" width="155" height="54" rx="7" class="n"/><text x="102.5" y="169.0" class="b">Security Group</text><text x="102.5" y="187.0" class="s">ai được kết nối</text><circle cx="25" cy="146" r="11" fill="#1c2430"/><text x="25" y="150" style="fill:#fff;font-size:12px;font-weight:700">3</text><rect x="205" y="146" width="155" height="54" rx="7" class="n"/><text x="282.5" y="169.0" class="b">Endpoint policy</text><text x="282.5" y="187.0" class="s">được gọi gì</text><circle cx="205" cy="146" r="11" fill="#1c2430"/><text x="205" y="150" style="fill:#fff;font-size:12px;font-weight:700">4</text><rect x="405" y="109" width="150" height="54" rx="7" class="n"/><text x="480.0" y="132.0" class="b">Endpoint connection</text><text x="480.0" y="150.0" class="s">trạng thái ghép nối</text><circle cx="405" cy="109" r="11" fill="#1c2430"/><text x="405" y="113" style="fill:#fff;font-size:12px;font-weight:700">5</text><rect x="600" y="72" width="335" height="54" rx="7" class="n"/><text x="767.5" y="95.0" class="b">Endpoint Service</text><text x="767.5" y="113.0" class="s">vpce-svc-…</text><circle cx="600" cy="72" r="11" fill="#1c2430"/><text x="600" y="76" style="fill:#fff;font-size:12px;font-weight:700">6</text><rect x="600" y="146" width="335" height="54" rx="7" class="n"/><text x="767.5" y="169.0" class="b">Quyền và chế độ chấp nhận</text><text x="767.5" y="187.0" class="s">account nào được ghép nối</text><circle cx="600" cy="146" r="11" fill="#1c2430"/><text x="600" y="150" style="fill:#fff;font-size:12px;font-weight:700">7</text><rect x="25" y="320" width="110" height="60" rx="7" class="n"/><text x="80.0" y="346.0" class="b">EC2</text><text x="80.0" y="364.0" class="s">client</text><rect x="215" y="320" width="145" height="60" rx="7" class="e"/><text x="287.5" y="346.0" class="b">ENI của endpoint</text><text x="287.5" y="364.0" class="s">IP private</text><circle cx="215" cy="320" r="11" fill="#1c2430"/><text x="215" y="324" style="fill:#fff;font-size:12px;font-weight:700">8</text><rect x="405" y="320" width="150" height="60" rx="7" class="m"/><text x="480.0" y="346.0" class="b">Hyperplane</text><text x="480.0" y="364.0" class="s">chuyển tiếp, NAT</text><circle cx="405" cy="320" r="11" fill="#1c2430"/><text x="405" y="324" style="fill:#fff;font-size:12px;font-weight:700">9</text><rect x="600" y="320" width="145" height="60" rx="7" class="e"/><text x="672.5" y="346.0" class="b">Load balancer</text><text x="672.5" y="364.0" class="s">NLB</text><circle cx="600" cy="320" r="11" fill="#1c2430"/><text x="600" y="324" style="fill:#fff;font-size:12px;font-weight:700">10</text><rect x="810" y="320" width="125" height="60" rx="7" class="e"/><text x="872.5" y="346.0" class="b">Target</text><text x="872.5" y="364.0" class="s">máy chủ dịch vụ</text><circle cx="810" cy="320" r="11" fill="#1c2430"/><text x="810" y="324" style="fill:#fff;font-size:12px;font-weight:700">11</text><path d="M135 350H213" class="l"/><path d="M360 350H403" class="l"/><path d="M555 350H598" class="l"/><path d="M745 350H808" class="l"/><path d="M287 217V273" class="l r"/><text x="295" y="249" class="s" style="text-anchor:start">áp vào ENI</text><path d="M480 217V273" class="l r"/><text x="488" y="249" class="s" style="text-anchor:start">ENI này → dịch vụ nào</text><path d="M672 217V273" class="l r"/><text x="680" y="249" class="s" style="text-anchor:start">gắn với NLB</text></svg></div><p>Đường xanh là đường đi của dữ liệu. Đường đứt cho thấy cấu hình ở tầng trên chi phối phần chạy ở tầng dưới. Dữ liệu chỉ đi qua tầng thực thi, không đi qua các ô cấu hình.</p>
+<h3>Phía bên sử dụng</h3><div class="w"><table><tr><th>#</th><th>Thành phần</th><th>Là gì</th><th>Chức năng</th><th>Nếu thiếu hoặc sai</th></tr><tr><td>1</td><td><b>Interface Endpoint</b></td><td>Đối tượng cấu hình, có ID <code>vpce-…</code></td><td>Khai báo VPC nào, subnet nào, nối tới tên dịch vụ nào. Là gốc để gắn các thành phần 2, 3, 4 và sinh ra ENI</td><td>Không có đường private tới dịch vụ</td></tr><tr><td>2</td><td><b>Private DNS</b></td><td>Private hosted zone ẩn, do AWS quản lý</td><td>Khiến tên miền gốc của dịch vụ trỏ về IP của ENI. Route 53 Resolver trong VPC trả lời truy vấn</td><td>Ứng dụng vẫn ra IP public, endpoint có mà không được dùng</td></tr><tr><td>3</td><td><b>Security Group</b></td><td>Tập luật tầng 4 gắn vào ENI</td><td>Quyết định nguồn và cổng nào được kết nối tới ENI</td><td>Kết nối bị timeout</td></tr><tr><td>4</td><td><b>Endpoint policy</b></td><td>Policy dạng IAM gắn vào endpoint</td><td>Giới hạn principal, hành động và tài nguyên được gọi qua endpoint. Chỉ có ở dịch vụ AWS hỗ trợ</td><td>Mặc định cho phép tất cả; viết quá chặt thì AccessDenied</td></tr><tr><td>8</td><td><b>ENI của endpoint</b></td><td>Card mạng ảo, mỗi AZ một cái</td><td>Điểm vào của lưu lượng, giữ IP private trong subnet. Bạn thấy được nó nhưng AWS quản lý, không gắn sang máy khác được</td><td>Mất một AZ thì ENI ở AZ còn lại vẫn phục vụ, nếu đã chọn từ hai AZ</td></tr></table></div><h3>Phần nối hai bên</h3><div class="w"><table><tr><th>#</th><th>Thành phần</th><th>Là gì</th><th>Chức năng</th><th>Nếu thiếu hoặc sai</th></tr><tr><td>5</td><td><b>Endpoint connection</b></td><td>Bản ghi ghép một endpoint với một Endpoint Service</td><td>Giữ trạng thái ghép nối: <code>pendingAcceptance</code>, <code>available</code>, <code>rejected</code>…</td><td>Chưa <code>available</code> thì chưa truyền được dữ liệu</td></tr><tr><td>9</td><td><b>Hyperplane</b></td><td>Hệ thống xử lý kết nối phân tán, bạn không thấy và không cấu hình được</td><td>Nhận gói tin từ ENI, tìm dịch vụ tương ứng, dịch địa chỉ, nhớ trạng thái kết nối để trả response đúng nơi</td><td>AWS chịu trách nhiệm vận hành</td></tr></table></div><h3>Phía bên cung cấp</h3><div class="w"><table><tr><th>#</th><th>Thành phần</th><th>Là gì</th><th>Chức năng</th><th>Nếu thiếu hoặc sai</th></tr><tr><td>6</td><td><b>Endpoint Service</b></td><td>Đối tượng cấu hình, có ID <code>vpce-svc-…</code></td><td>Công bố load balancer dưới một tên dịch vụ. Có thể kèm tên miền riêng, sau khi xác minh quyền sở hữu</td><td>Bên sử dụng không có gì để trỏ tới</td></tr><tr><td>7</td><td><b>Quyền và chế độ chấp nhận</b></td><td>Danh sách principal và tùy chọn duyệt thủ công</td><td>Hai lớp kiểm soát: ai được gửi yêu cầu, và yêu cầu nào được duyệt</td><td>Account khác không tìm thấy dịch vụ, hoặc bị kẹt chờ duyệt</td></tr><tr><td>10</td><td><b>Load balancer</b></td><td>NLB, có node ở từng AZ. Dùng GWLB khi dịch vụ là firewall</td><td>Nhận kết nối từ PrivateLink, chia tới target khỏe mạnh</td><td>AZ không bật trên NLB thì bên sử dụng không chọn được AZ đó</td></tr><tr><td>11</td><td><b>Target</b></td><td>EC2, container, IP hoặc ALB</td><td>Xử lý request thật. SG phải cho phép lưu lượng đến từ NLB</td><td>Health check lỗi, kết nối thất bại</td></tr></table></div>
+<p>Với dịch vụ của AWS như SQS, SSM hay ECR, AWS lo toàn bộ phía bên cung cấp và tự chấp nhận kết nối. Bạn chỉ làm các thành phần 1 đến 4; ENI được tạo tự động.</p>
+<h3>Các bộ phận phối hợp ra sao</h3>
+<ol><li><b>Lúc thiết lập, làm một lần:</b> bên cung cấp tạo Endpoint Service (6) trên NLB (10) và cấp quyền (7). Bên sử dụng tạo endpoint (1). Hai bên ghép thành connection (5). Khi connection sẵn sàng, ENI (8) dùng được và Private DNS (2) có thể bật.</li>
+<li><b>Lúc chạy, ở mỗi kết nối:</b> DNS (2) trả IP của ENI → Security Group (3) kiểm tra → ENI (8) nhận → Hyperplane (9) dịch địa chỉ và chuyển tiếp → NLB (10) → target (11). Với dịch vụ AWS có hỗ trợ, endpoint policy (4) được xét trên từng lời gọi API.</li></ol>
+
+<h2 id="coche">2. Cơ chế hoạt động: một request đi thế nào</h2>
+<div class="w"><svg viewBox="0 0 960 290" role="img" aria-label="Luồng kết nối qua PrivateLink từ EC2 tới máy chủ dịch vụ">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#0f766e"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7b8594"/></marker></defs>
+<rect x="5" y="10" width="365" height="190" rx="10" class="v"/><text x="20" y="33" class="t">VPC bên sử dụng</text>
+<rect x="590" y="10" width="365" height="190" rx="10" class="v"/><text x="605" y="33" class="t">VPC bên cung cấp</text>
+<rect x="25" y="75" width="130" height="64" rx="7" class="n"/><text x="90" y="102" class="b">EC2</text><text x="90" y="121" class="s">10.0.2.10</text>
+<rect x="220" y="75" width="130" height="64" rx="7" class="e"/><text x="285" y="102" class="b">ENI endpoint</text><text x="285" y="121" class="s">10.0.2.50</text>
+<rect x="410" y="75" width="140" height="64" rx="7" class="m"/><text x="480" y="102" class="b">PrivateLink</text><text x="480" y="121" class="s">dịch địa chỉ (NAT)</text>
+<rect x="610" y="75" width="130" height="64" rx="7" class="n"/><text x="675" y="102" class="b">Load balancer</text><text x="675" y="121" class="s">của dịch vụ</text>
+<rect x="805" y="75" width="130" height="64" rx="7" class="n"/><text x="870" y="102" class="b">Máy chủ</text><text x="870" y="121" class="s">xử lý request</text>
+<path d="M155 98H218" class="l"/><path d="M350 98H408" class="l"/><path d="M550 98H608" class="l"/><path d="M740 98H803" class="l"/>
+<path d="M805 122H742" class="l r"/><path d="M610 122H552" class="l r"/><path d="M410 122H352" class="l r"/><path d="M220 122H157" class="l r"/>
+<text x="187" y="165" class="s">nguồn 10.0.2.10 → đích 10.0.2.50</text><text x="772" y="165" class="s">nguồn là IP trong VPC bên cung cấp</text>
+<path d="M300 235H350" class="l"/><text x="360" y="239" style="text-anchor:start">request</text><path d="M560 235H510" class="l r"/><text x="570" y="239" style="text-anchor:start">response</text>
+<text x="480" y="275" class="s">Hai VPC không có route tới nhau. Toàn bộ lưu lượng nằm trong mạng AWS.</text>
+</svg></div>
+<ol><li>EC2 mở kết nối tới IP của ENI bằng route <code>local</code>. Security Group của ENI kiểm tra kết nối.</li>
+<li>ENI không có máy ảo nào đứng sau. Nó là điểm vào của hạ tầng mạng phân tán do AWS vận hành (Hyperplane).</li>
+<li>AWS xác định ENI thuộc endpoint nào, nối tới dịch vụ nào, rồi chuyển kết nối sang load balancer của bên cung cấp.</li>
+<li>Địa chỉ được dịch, nên bên cung cấp không thấy IP gốc của EC2.</li>
+<li>Response quay lại theo đúng kết nối đó. EC2 thấy nó đến từ <code>10.0.2.50</code>.</li></ol>
+<p>PrivateLink làm việc ở tầng 4 và không giải mã TLS. Phiên HTTPS vẫn là giữa EC2 và dịch vụ.</p>
+<h3>Những điều suy ra từ cơ chế này</h3>
+<ul><li><b>Hai VPC trùng CIDR vẫn dùng được</b>, vì không có định tuyến trực tiếp.</li><li><b>Kết nối chỉ mở được từ bên sử dụng.</b> Dịch vụ không thể chủ động gọi ngược vào VPC của bạn.</li><li><b>Chỉ một dịch vụ được mở ra</b>, không phải cả mạng.</li></ul>
+
+<h2 id="dns">3. DNS: vì sao không phải sửa ứng dụng</h2>
+<p>Khi bật <b>Private DNS</b>, AWS tạo một private hosted zone ẩn cho VPC. Tên miền quen thuộc của dịch vụ sẽ trỏ về IP của ENI:</p>
+<div class="w"><table><tr><th>Truy vấn <code>sqs.ap-northeast-1.amazonaws.com</code></th><th>Kết quả</th><th>Đường đi</th></tr>
+<tr><td>Không có endpoint, hoặc tắt Private DNS</td><td>IP public</td><td>NAT Gateway hoặc IGW</td></tr><tr><td>Bật Private DNS</td><td>IP private của ENI</td><td>PrivateLink</td></tr></table></div>
+<ul><li>VPC phải bật cả <code>enableDnsHostnames</code> và <code>enableDnsSupport</code>.</li><li>Endpoint còn có tên riêng: tên <b>regional</b> (phân bổ qua các AZ) và tên <b>zonal</b> (giữ lưu lượng trong một AZ).</li></ul>
+
+<h2 id="loai">4. Các loại VPC endpoint</h2>
+<div class="w"><table><tr><th>Loại</th><th>Dùng để</th><th>Hình thức trong VPC</th><th>PrivateLink</th></tr>
+<tr><td><b>Interface</b></td><td>Gọi dịch vụ AWS, SaaS, dịch vụ của account khác</td><td>ENI</td><td>Có</td></tr>
+<tr><td><b>Gateway Load Balancer</b></td><td>Đưa lưu lượng qua cụm firewall, IDS/IPS</td><td>ENI, làm đích trong route table</td><td>Có</td></tr>
+<tr><td><b>Resource</b></td><td>Truy cập thẳng một tài nguyên như database RDS ở VPC khác, không cần load balancer</td><td>ENI</td><td>Có</td></tr>
+<tr><td><b>Service network</b></td><td>Truy cập một service network của VPC Lattice</td><td>ENI</td><td>Có</td></tr>
+<tr><td><b>Gateway</b></td><td>Chỉ S3 và DynamoDB</td><td>Một route trong route table</td><td><b>Không</b></td></tr></table></div>
+<h3>S3 và DynamoDB: chọn Gateway hay Interface</h3>
+<p>Mặc định chọn <b>Gateway Endpoint</b> vì miễn phí. Chọn Interface Endpoint khi phải truy cập từ on-premises, hoặc từ VPC khác qua peering hay Transit Gateway, vì Gateway Endpoint chỉ phục vụ chính VPC chứa nó.</p>
+
+<h2 id="baomat">5. Bảo mật</h2>
+<div class="w"><table><tr><th>Lớp</th><th>Trả lời câu hỏi</th><th>Lưu ý</th></tr>
+<tr><td>Security Group của ENI</td><td>Máy nào được kết nối?</td><td>Cho phép inbound TCP 443 từ SG của ứng dụng đối với dịch vụ AWS</td></tr>
+<tr><td>Endpoint policy</td><td>Ai được làm gì, trên tài nguyên nào, qua endpoint này?</td><td>Mặc định cho phép tất cả; tối đa 20.480 ký tự; không thay thế IAM policy</td></tr>
+<tr><td>Policy phía tài nguyên</td><td>Có bắt buộc đi qua endpoint không?</td><td>Dùng điều kiện <code>aws:SourceVpce</code> trong bucket policy, queue policy…</td></tr>
+<tr><td>Quyền trên Endpoint Service</td><td>Account nào được kết nối tới dịch vụ của tôi?</td><td>Khai báo principal được phép, kèm bước chấp nhận thủ công</td></tr></table></div>
+
+<h2 id="cungcap">6. Tự cung cấp dịch vụ qua PrivateLink</h2>
+<ol><li><b>Bên cung cấp</b> đặt Network Load Balancer trước ứng dụng, bật ở ít nhất hai AZ.</li><li>Tạo Endpoint Service từ NLB và cấp quyền cho account của bên sử dụng.</li><li>Gửi tên dịch vụ, dạng <code>com.amazonaws.vpce.&lt;region&gt;.vpce-svc-…</code>.</li><li><b>Bên sử dụng</b> tạo Interface Endpoint trỏ tới tên đó, ở các AZ mà hai bên cùng có.</li><li><b>Bên cung cấp</b> chấp nhận yêu cầu, nếu đã bật chế độ duyệt.</li></ol>
+<pre><code># Bên cung cấp
+aws ec2 create-vpc-endpoint-service-configuration \
+  --network-load-balancer-arns &lt;nlb-arn&gt; --acceptance-required
+
+# Bên sử dụng
+aws ec2 create-vpc-endpoint --vpc-endpoint-type Interface \
+  --vpc-id &lt;vpc-id&gt; --service-name &lt;tên-dịch-vụ&gt; \
+  --subnet-ids &lt;subnet-az-a&gt; &lt;subnet-az-b&gt; --security-group-ids &lt;sg-id&gt;</code></pre>
+<ul><li><b>Cần IP thật của client:</b> bật Proxy Protocol v2 trên NLB, và ứng dụng phải đọc được header này.</li><li><b>Ứng dụng đang dùng ALB:</b> đặt ALB làm target của NLB.</li><li><b>Khác account:</b> so AZ bằng <b>AZ ID</b> (vd. <code>apne1-az1</code>), vì tên như <code>ap-northeast-1a</code> có thể ứng với AZ vật lý khác nhau.</li></ul>
+
+<h2 id="sosanh">7. So sánh với các cách kết nối khác</h2>
+<div class="w"><table><tr><th></th><th>PrivateLink</th><th>VPC Peering</th><th>Transit Gateway</th></tr>
+<tr><td>Phạm vi mở</td><td>Một dịch vụ</td><td>Cả hai VPC (giới hạn bằng route, SG)</td><td>Nhiều VPC và on-premises</td></tr>
+<tr><td>Chiều khởi tạo</td><td>Một chiều</td><td>Hai chiều</td><td>Hai chiều</td></tr>
+<tr><td>Trùng CIDR</td><td>Được</td><td>Không</td><td>Không định tuyến trực tiếp được</td></tr>
+<tr><td>Số lượng lớn</td><td>Tốt: nhiều bên dùng chung một dịch vụ</td><td>Kém: nối từng cặp, không bắc cầu</td><td>Tốt: mô hình hub</td></tr>
+<tr><td>Chi phí</td><td>Theo giờ mỗi AZ, theo GB</td><td>Chỉ phí truyền dữ liệu</td><td>Theo giờ mỗi attachment, theo GB</td></tr>
+<tr><td>Hợp với</td><td>Chia sẻ dịch vụ, SaaS, gọi dịch vụ AWS</td><td>Vài VPC cần thông nhau hoàn toàn</td><td>Mạng doanh nghiệp nhiều VPC</td></tr></table></div>
+
+<h2 id="thietke">8. Lưu ý khi thiết kế</h2>
+<ul><li><b>Sẵn sàng cao:</b> chọn ít nhất hai AZ cho mỗi endpoint. Mỗi AZ chỉ chọn được một subnet.</li>
+<li><b>Chi phí tăng theo số endpoint × số AZ × số VPC.</b> Khi có nhiều VPC, có thể gom endpoint vào một VPC dùng chung, nối qua Transit Gateway. Khi đó tắt Private DNS của endpoint, tự tạo private hosted zone rồi gắn cho các VPC. Cần cộng thêm phí Transit Gateway khi so sánh.</li>
+<li><b>Thay NAT Gateway:</b> endpoint có lợi khi lưu lượng tới dịch vụ AWS lớn. Nếu mọi nơi cần đến đều có endpoint, subnet có thể không cần đường ra Internet.</li>
+<li><b>Khác Region:</b> PrivateLink hỗ trợ cross-Region cho các dịch vụ và Region có bật tính năng này. Nên ưu tiên kết nối trong cùng Region.</li></ul>
+<div class="w"><table><tr><th>Hạn mức</th><th>Giá trị mặc định</th></tr>
+<tr><td>Interface và GWLB endpoint mỗi VPC</td><td>50 (tính chung, tăng được)</td></tr><tr><td>Resource endpoint mỗi VPC</td><td>200 (tăng được)</td></tr>
+<tr><td>Băng thông mỗi endpoint</td><td>10 Gbps mỗi AZ, tự tăng tới 100 Gbps mỗi AZ</td></tr><tr><td>MTU</td><td>8.500 byte; gói lớn hơn bị loại bỏ, không hỗ trợ Path MTU Discovery</td></tr></table></div>
+
+<h2 id="loi">9. Xử lý lỗi thường gặp</h2>
+<div class="w"><table><tr><th>Hiện tượng</th><th>Nguyên nhân hay gặp</th><th>Kiểm tra</th></tr>
+<tr><td>Kết nối bị timeout</td><td>SG của ENI chưa mở cổng, hoặc NACL chặn chiều về</td><td>Inbound 443 trên SG của endpoint; ephemeral port trên NACL</td></tr>
+<tr><td>Vẫn đi qua NAT Gateway</td><td>Tên miền còn phân giải ra IP public</td><td>Chạy <code>dig</code> từ EC2; xem Private DNS và hai thuộc tính DNS của VPC</td></tr>
+<tr><td>AccessDenied</td><td>Endpoint policy, IAM policy hoặc policy phía tài nguyên từ chối</td><td>Xem lần lượt cả ba policy</td></tr>
+<tr><td>Endpoint ở trạng thái <code>pendingAcceptance</code></td><td>Bên cung cấp chưa duyệt</td><td>Bên cung cấp chấp nhận yêu cầu</td></tr>
+<tr><td>Không chọn được AZ</td><td>Dịch vụ không có mặt ở AZ đó</td><td>So AZ ID của hai bên</td></tr></table></div>
+
+<h2 id="thi">10. Dấu hiệu nhận biết trong đề thi</h2>
+<div class="w"><table><tr><th>Đề nói</th><th>Nghĩ tới</th></tr>
+<tr><td>Chia sẻ một dịch vụ cho nhiều VPC hoặc account, không mở cả mạng</td><td>PrivateLink: NLB + Endpoint Service</td></tr>
+<tr><td>Hai VPC trùng CIDR cần gọi một dịch vụ</td><td>PrivateLink</td></tr>
+<tr><td>Gọi SQS, SSM, KMS… từ private subnet, không qua Internet</td><td>Interface Endpoint</td></tr>
+<tr><td>Truy cập S3 hoặc DynamoDB từ VPC, chi phí thấp nhất</td><td>Gateway Endpoint</td></tr>
+<tr><td>Truy cập S3 private từ on-premises qua Direct Connect hoặc VPN</td><td>Interface Endpoint cho S3</td></tr>
+<tr><td>Đưa lưu lượng qua cụm firewall của bên thứ ba</td><td>Gateway Load Balancer endpoint</td></tr>
+<tr><td>Nhiều VPC cần thông nhau hai chiều</td><td>Transit Gateway, không phải PrivateLink</td></tr></table></div>
+<p style="margin-top:28px;font-size:14px">Nguồn: <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html">AWS PrivateLink concepts</a>, <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-limits-endpoints.html">AWS PrivateLink quotas</a>. Hạn mức tra ngày 31/12/2026, nên kiểm tra lại khi thiết kế thật. Xem thêm: <a href="so-do-instance-network.html">sơ đồ quan hệ instance trong mạng AWS</a>.</p>
+</body></html>

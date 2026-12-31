@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QnA – AWS Network</title>
+<style>
+body{font:16px/1.6 system-ui,"Segoe UI",sans-serif;color:#1c2430;background:#fff;max-width:1000px;margin:0 auto;padding:28px 24px 60px}
+h1{font-size:30px;margin:0 0 6px}h2{font-size:19px;margin:28px 0 6px;padding-top:14px;border-top:1px solid #d8dde4}
+p,ul,ol{max-width:76ch;margin:6px 0 12px}li{margin:4px 0}a{color:#0f5f8a}
+.w{overflow-x:auto;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:15px}th{text-align:left;background:#eef2f6}th,td{padding:8px 10px;border-bottom:1px solid #d8dde4;vertical-align:top}
+code{font:14px ui-monospace,Consolas,monospace;background:#eef2f6;padding:1px 4px;border-radius:3px}
+</style></head><body>
+<h1>QnA – AWS Network</h1>
+<p>Câu hỏi và câu trả lời ngắn gọn, câu mới nhất ở cuối.</p>
+
+<!-- Mẫu: <section id="q1"><h2>1. Câu hỏi?</h2><p>Trả lời</p></section> -->
+<section id="q1"><h2>1. ENI là viết tắt của từ gì? Khác gì Interface Endpoint?</h2>
+<p><b>ENI = Elastic Network Interface</b>: card mạng ảo trong VPC. <b>Interface Endpoint</b> là điểm truy cập riêng tới một dịch vụ qua PrivateLink, và nó <b>dùng ENI</b> để có IP private trong subnet.</p>
+<div class="w"><table><tr><th></th><th>ENI</th><th>Interface Endpoint</th></tr>
+<tr><td>Vai trò</td><td>Gắn IP, MAC, Security Group cho tài nguyên</td><td>Gọi dịch vụ AWS/SaaS/dịch vụ tự tạo bằng IP private</td></tr>
+<tr><td>Phạm vi</td><td>1 subnet, 1 AZ</td><td>1 VPC, nhiều AZ; mỗi subnet được chọn có 1 ENI</td></tr>
+<tr><td>Ai quản lý</td><td>Bạn, hoặc dịch vụ AWS tạo hộ (requester-managed)</td><td>Bạn tạo endpoint, AWS tạo và quản lý ENI của nó</td></tr>
+<tr><td>Tính năng riêng</td><td>Gỡ và gắn sang EC2 khác cùng AZ (trừ ENI chính)</td><td>Private DNS, endpoint policy</td></tr>
+<tr><td>Chi phí</td><td>Không tính phí riêng (IPv4 public vẫn tính phí)</td><td>Theo giờ mỗi AZ và theo GB</td></tr></table></div>
+</section>
+
+<section id="q2"><h2>2. NLB hoạt động thế nào? Vì sao cân bằng tải ở tầng 4?</h2>
+<p><b>Cơ chế:</b> NLB chọn target theo <b>kết nối (flow)</b>, không đọc nội dung request.</p>
+<ol><li>Mỗi AZ được bật có 1 node NLB, với 1 IP tĩnh (gắn được Elastic IP). DNS của NLB trả về các IP này.</li>
+<li>Listener nhận kết nối theo giao thức và port (TCP, UDP, TLS…).</li>
+<li>NLB băm giao thức, IP và port nguồn, IP và port đích (TCP thêm sequence number) để chọn một target healthy.</li>
+<li>Mọi gói của flow đó đi tới cùng một target cho đến khi kết nối kết thúc hoặc hết idle timeout (TCP mặc định 350 giây).</li></ol>
+<p><b>Vì sao dùng tầng 4:</b></p>
+<ul><li>Giao thức không phải HTTP: database, MQTT, game, VoIP, DNS, syslog.</li>
+<li>Độ trễ thấp, chịu hàng triệu request/giây và tải tăng đột ngột, vì không phân tích HTTP.</li>
+<li>Cần IP tĩnh để đối tác mở firewall.</li>
+<li>Cần giữ mã hóa TLS đầu cuối: listener TCP 443 chuyển nguyên, target tự giải mã.</li>
+<li>Cung cấp dịch vụ qua PrivateLink (Endpoint Service đứng sau NLB).</li></ul>
+<p><b>Đánh đổi:</b> không định tuyến theo path/host/header, không gắn được WAF. Cần những thứ đó thì dùng ALB; cần cả IP tĩnh thì đặt ALB làm target của NLB.</p>
+<p><b>Lưu ý:</b> cross-zone mặc định tắt; Security Group phải gắn ngay lúc tạo NLB, tạo không có SG thì không thêm sau được.</p>
+</section>
+
+<!-- THÊM CÂU MỚI TRÊN DÒNG NÀY -->
+</body></html>
